@@ -827,9 +827,8 @@ function drawHealingCrystal(ctx: CanvasRenderingContext2D, cr: HealingCrystal, b
 
   const bob = Math.sin(time * 3.2) * 5;
   ctx.translate(cr.x, cr.y + bob);
-  if (cr.hitFlash > 0) ctx.filter = 'brightness(1.9)';
 
-  ctx.fillStyle = 'rgba(130, 235, 255, 0.28)';
+  ctx.fillStyle = cr.hitFlash > 0 ? 'rgba(255, 255, 255, 0.7)' : 'rgba(130, 235, 255, 0.28)';
   ctx.beginPath();
   ctx.arc(0, 0, 32, 0, Math.PI * 2);
   ctx.fill();
@@ -868,9 +867,9 @@ function drawBlobEnemy(ctx: CanvasRenderingContext2D, bl: BlobEnemy, time: numbe
   const squish = Math.sin(time * 8 + bl.x * 0.05) * 2.5;
   ctx.translate(cx, cy);
   if (bl.hitFlash > 0) {
-    ctx.filter = 'brightness(1.8)';
+    ctx.globalAlpha = 0.6;
   }
-  ctx.fillStyle = '#b82962';
+  ctx.fillStyle = bl.hitFlash > 0 ? '#ffffff' : '#b82962';
   ctx.beginPath();
   ctx.ellipse(0, -bl.h / 2 + squish * 0.5, bl.w / 2 + squish, bl.h / 2 - squish * 0.4, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -1197,7 +1196,7 @@ function drawBoss(ctx: CanvasRenderingContext2D, b: BossState, time: number) {
     ctx.scale(scale, scale);
     ctx.globalAlpha = 1 - progress * 0.8;
   } else if (b.hitFlash > 0) {
-    ctx.filter = 'brightness(1.85)';
+    ctx.globalAlpha = 0.65;
   }
 
   if (!b.defeated && b.telegraphTimer > 0) {

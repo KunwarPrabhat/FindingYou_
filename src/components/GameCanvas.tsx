@@ -241,10 +241,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
   const spawnParticles = useCallback(
     (x: number, y: number, count: number, type: Particle['type'], colors: string[], speed = 90) => {
+      const list = stateRef.current.particles;
       for (let i = 0; i < count; i++) {
+        if (list.length >= 120) list.shift();
         const angle = Math.random() * Math.PI * 2;
         const mag = (0.3 + Math.random() * 0.7) * speed;
-        stateRef.current.particles.push({
+        list.push({
           x,
           y,
           vx: Math.cos(angle) * mag,
@@ -1478,6 +1480,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 b.vy = -610;
                 b.onGround = false;
               }
+              const wasBossOnGround = b.onGround;
               const prevBossBottom = b.y + b.h;
               b.vy += GRAVITY * dt;
               b.y += b.vy * dt;
@@ -1500,11 +1503,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               }
 
               if (b.y + b.h >= GROUND_Y) {
-                if (!b.onGround && b.pattern === 'slam') {
+                if (!wasBossOnGround && b.pattern === 'slam') {
                   s.shakeTimer = 0.28;
                   soundEngine.playSfx('shake');
                   b.shockwaves.push({ x: b.x + b.w / 2 - 20, vx: -300, life: 1.7 });
                   b.shockwaves.push({ x: b.x + b.w / 2 + 20, vx: 300, life: 1.7 });
+                  b.pattern = 'idle';
+                  b.patternTimer = 0.8;
                 }
                 b.y = GROUND_Y - b.h;
                 b.vy = 0;
@@ -1700,7 +1705,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const ctx = canvas?.getContext('2d');
       if (ctx) {
         ctx.save();
-        ctx.setTransform(2, 0, 0, 2, 0, 0);
+        ctx.setTransform(1.5, 0, 0, 1.5, 0, 0);
         const shakeX = s.shakeTimer > 0 ? (Math.random() - 0.5) * 10 : 0;
         const shakeY = s.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
 
@@ -1819,8 +1824,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       >
         <canvas
           ref={canvasRef}
-          width={CANVAS_W * 2}
-          height={CANVAS_H * 2}
+          width={Math.round(CANVAS_W * 1.5)}
+          height={Math.round(CANVAS_H * 1.5)}
           onMouseDown={(e) => {
             if (e.button === 0) swingSword();
           }}
