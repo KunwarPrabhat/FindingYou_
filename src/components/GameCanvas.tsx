@@ -139,6 +139,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const [maxHearts, setMaxHearts] = useState(6);
   const [bossHud, setBossHud] = useState<BossState>(() => createBoss('dreadwing'));
   const [activeCrystalsHud, setActiveCrystalsHud] = useState(0);
+  const [checkpointScene, setCheckpointScene] = useState<'forgotten' | 'boss' | null>(null);
   const [dialogueLines, setDialogueLines] = useState<DialogueLine[]>([]);
   const [muted, setMuted] = useState(false);
   const [hudVisible, setHudVisible] = useState(true);
@@ -414,6 +415,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     setHearts(6);
     setMaxHearts(6);
     setActiveCrystalsHud(0);
+    setCheckpointScene(null);
     setHudVisible(true);
 
     startDialogue(INTRO_DIALOGUE, () => {
@@ -421,6 +423,74 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       setPhase('playing');
     });
   }, [startDialogue]);
+
+  const handleLoadCheckpoint = useCallback(() => {
+    const s = stateRef.current;
+    soundEngine.unlock();
+    soundEngine.playMusic('boss');
+    s.projectiles = [];
+    s.swordSlashes = [];
+    s.blobs = [];
+    s.portalOpen = false;
+    s.cameraX = 0;
+    s.cameraY = 0;
+    s.cameraZoom = 1;
+    s.targetZoom = 1;
+    s.cameraFocusOverride = null;
+    s.player.vx = 0;
+    s.player.vy = 0;
+    s.player.invulnTimer = 0;
+    s.player.hearts = 6;
+    s.player.maxHearts = 6;
+
+    if (checkpointScene === 'forgotten') {
+      s.scene = 'forgotten';
+      s.chapter = 4;
+      s.player.x = 95;
+      s.player.y = GROUND_Y - 47;
+      s.player.hasSword = false;
+      s.player.hasDiamondSword = false;
+      s.player.hasGoldenKey = false;
+      s.swordPickup = { active: true, x: 235, y: GROUND_Y - 26 };
+      s.keyPickup = { active: false, x: 560, y: GROUND_Y - 26 };
+      s.cage = { x: 560, y: 115, targetY: 115, lowered: false, unlocked: false };
+      s.wallButton = { x: 1060, y: GROUND_Y - 68, pressed: false };
+      s.crystals = [];
+      s.boss = createBoss('dreadwing');
+      setScene('forgotten');
+      setChapter(4);
+      setHasSword(false);
+      setHasDiamondSword(false);
+      setHasGoldenKey(false);
+      setActiveCrystalsHud(0);
+    } else if (checkpointScene === 'boss') {
+      s.scene = 'boss';
+      s.chapter = 6;
+      s.player.x = 120;
+      s.player.y = GROUND_Y - 47;
+      s.player.hasSword = true;
+      s.player.hasDiamondSword = true;
+      s.bossBlobsSpawned = false;
+      s.crystals = [
+        { active: true, x: 145, y: 175, hp: 6, maxHp: 6, hitFlash: 0, healTimer: 0 },
+        { active: true, x: 975, y: 175, hp: 6, maxHp: 6, hitFlash: 0, healTimer: 0 },
+      ];
+      s.boss = createBoss('thornfiend');
+      setScene('boss');
+      setChapter(6);
+      setHasSword(true);
+      setHasDiamondSword(true);
+      setHasGoldenBerry(false);
+      setActiveCrystalsHud(2);
+    }
+
+    setHearts(6);
+    setMaxHearts(6);
+    setBossHud({ ...s.boss });
+    setHudVisible(true);
+    s.phase = 'playing';
+    setPhase('playing');
+  }, [checkpointScene]);
 
   const handleInteract = useCallback(() => {
     const s = stateRef.current;
@@ -521,6 +591,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
             setScene('forgotten');
             setChapter(4);
+            setCheckpointScene('forgotten');
             setBossHud({ ...s.boss });
             soundEngine.playMusic('boss');
 
@@ -588,6 +659,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
             setScene('boss');
             setChapter(6);
+            setCheckpointScene('boss');
             setActiveCrystalsHud(2);
             setBossHud({ ...s.boss });
             soundEngine.playMusic('boss');
@@ -1838,23 +1910,44 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               <p className="font-cartoon" style={{ fontSize: '18px', color: '#5a3d4e', margin: '0 0 22px' }}>
                 Nickkyy is still waiting for you!
               </p>
-              <button
-                onClick={handleStartGame}
-                className="font-cartoon"
-                style={{
-                  backgroundColor: '#ff5c8a',
-                  color: '#ffffff',
-                  border: '3px solid #523846',
-                  borderRadius: '10px',
-                  boxShadow: '4px 4px 0px #523846',
-                  padding: '12px 32px',
-                  fontSize: '20px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                PLAY AGAIN ♥
-              </button>
+              <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                {checkpointScene && (
+                  <button
+                    onClick={handleLoadCheckpoint}
+                    className="font-cartoon"
+                    style={{
+                      backgroundColor: '#ff5c8a',
+                      color: '#ffffff',
+                      border: '3px solid #523846',
+                      borderRadius: '10px',
+                      boxShadow: '4px 4px 0px #523846',
+                      padding: '12px 26px',
+                      fontSize: '19px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    LOAD CHECKPOINT ♥
+                  </button>
+                )}
+                <button
+                  onClick={handleStartGame}
+                  className="font-cartoon"
+                  style={{
+                    backgroundColor: checkpointScene ? '#fff5dc' : '#ff5c8a',
+                    color: checkpointScene ? '#523846' : '#ffffff',
+                    border: '3px solid #523846',
+                    borderRadius: '10px',
+                    boxShadow: '4px 4px 0px #523846',
+                    padding: '12px 26px',
+                    fontSize: '19px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {checkpointScene ? 'NEW GAME' : 'PLAY AGAIN ♥'}
+                </button>
+              </div>
             </div>
           </div>
         )}
