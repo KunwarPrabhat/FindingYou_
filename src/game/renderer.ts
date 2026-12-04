@@ -1272,112 +1272,57 @@ function drawBoss(ctx: CanvasRenderingContext2D, b: BossState, time: number) {
     ctx.fillRect(-10, 8, 4, 5);
     ctx.fillRect(6, 8, 4, 5);
   } else {
-    // Pixel-Art Stone Golem (matching the uploaded sprite!) with breathing & arm-throw animations
+    // Detailed Sprite-Art Elder Thorn-Fiend (Final Boss)
+    const wingFlap = Math.sin(time * 10) * 10;
     const phase2 = b.hp <= b.maxHp / 2;
-    const breath = Math.sin(time * 3.6) * 2.2;
-    const casting = b.pattern === 'barrage' || b.pattern === 'omnibeam' || b.pattern === 'sonicboom';
-    const slamming = b.pattern === 'slam';
-    const armRaise = casting ? -24 + Math.sin(time * 18) * 6 : slamming ? -34 : Math.sin(time * 3.6) * 2;
-    const armFwd = casting ? b.facing * 12 : 0;
-    const legStride = Math.abs(b.vx) > 20 ? Math.sin(time * 12) * 5 : 0;
 
-    // Legs & Knee Plates
-    ctx.fillStyle = '#141013';
-    ctx.fillRect(-28 + legStride, 18, 22, 30);
-    ctx.fillRect(6 - legStride, 18, 22, 30);
-    ctx.fillStyle = '#5c544d';
-    ctx.fillRect(-25 + legStride, 20, 16, 25);
-    ctx.fillRect(9 - legStride, 20, 16, 25);
-    ctx.fillStyle = '#a3988a';
-    ctx.fillRect(-23 + legStride, 24, 12, 8);
-    ctx.fillRect(11 - legStride, 24, 12, 8);
+    // Thorny Leaf Wings
+    ctx.fillStyle = phase2 ? '#9e264c' : '#3a7a4a';
+    ctx.fillRect(-68, -22 + wingFlap, 38, 28);
+    ctx.fillRect(30, -22 + wingFlap, 38, 28);
+    ctx.fillStyle = phase2 ? '#ff6b8b' : '#6ee787';
+    ctx.fillRect(-62, -16 + wingFlap, 26, 12);
+    ctx.fillRect(36, -16 + wingFlap, 26, 12);
 
-    // Muscular Stone Torso (with breathing bob)
-    ctx.save();
-    ctx.translate(0, breath);
-    ctx.fillStyle = '#141013';
-    ctx.fillRect(-30, -24, 60, 46);
-    ctx.fillStyle = '#5c544d';
-    ctx.fillRect(-26, -20, 52, 38);
-    ctx.fillStyle = '#7a7066';
-    ctx.fillRect(-22, -16, 20, 14);
-    ctx.fillRect(2, -16, 20, 14);
-    // Mossy / rust patches
-    ctx.fillStyle = '#6b4f3e';
-    ctx.fillRect(-18, -8, 12, 10);
-    ctx.fillRect(8, 2, 14, 10);
-    ctx.fillStyle = '#a3988a';
-    ctx.fillRect(-24, -20, 48, 5);
+    // Armored Crimson Berry Body
+    ctx.fillStyle = phase2 ? '#b81d48' : '#d6335c';
+    ctx.fillRect(-34, -30, 68, 64);
+    ctx.fillStyle = '#ff6b8b';
+    ctx.fillRect(-24, -22, 48, 26);
 
-    // Head (with glowing eyes & teeth)
-    ctx.fillStyle = '#141013';
-    ctx.fillRect(-16, -48, 32, 30);
-    ctx.fillStyle = '#6b635b';
-    ctx.fillRect(-13, -45, 26, 24);
-    ctx.fillStyle = '#a3988a';
-    ctx.fillRect(-11, -43, 22, 6);
-    // Brow & Glowing Eyes
-    ctx.fillStyle = '#141013';
-    ctx.fillRect(-11, -35, 22, 6);
-    ctx.fillStyle = phase2 ? '#ff5470' : '#ffb899';
-    ctx.fillRect(-9, -34, 6, 4);
-    ctx.fillRect(3, -34, 6, 4);
-    // Mouth & Teeth
-    ctx.fillStyle = '#141013';
-    ctx.fillRect(-10, -26, 20, 5);
-    ctx.fillStyle = '#c4bab0';
-    ctx.fillRect(-8, -25, 3, 3);
-    ctx.fillRect(-2, -25, 3, 3);
-    ctx.fillRect(4, -25, 3, 3);
-    ctx.restore();
+    // Golden Crown + Horns
+    ctx.fillStyle = '#ffd644';
+    ctx.fillRect(-22, -46, 44, 16);
+    ctx.fillRect(-22, -54, 8, 8);
+    ctx.fillRect(-4, -56, 8, 10);
+    ctx.fillRect(14, -54, 8, 8);
+    ctx.fillStyle = '#fff4cc';
+    ctx.fillRect(-42, -38, 12, 16);
+    ctx.fillRect(30, -38, 12, 16);
 
-    // Left & Right Heavy Stone Arms (animated when throwing magic or slamming!)
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.translate(side * 34 + armFwd, -10 + breath * 0.7 + armRaise);
-      // Shoulder Pauldron
-      ctx.fillStyle = '#141013';
-      ctx.fillRect(-14, -14, 28, 26);
-      ctx.fillStyle = '#8c8277';
-      ctx.fillRect(-11, -11, 22, 20);
-      ctx.fillStyle = '#a3988a';
-      ctx.fillRect(-9, -9, 14, 8);
-      // Forearm & Fist
-      ctx.fillStyle = '#141013';
-      ctx.fillRect(-12, 10, 24, 28);
-      ctx.fillStyle = '#6b635b';
-      ctx.fillRect(-9, 12, 18, 22);
-      ctx.fillStyle = '#6b4f3e';
-      ctx.fillRect(-7, 22, 14, 10);
-      // Glowing magic orb in fist while casting!
-      if (casting) {
-        ctx.fillStyle = phase2 ? 'rgba(255, 80, 120, 0.75)' : 'rgba(255, 224, 102, 0.75)';
-        ctx.beginPath();
-        ctx.arc(0, 38, 9 + Math.sin(time * 24) * 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
+    // Glowing Eyes & Jaw
+    ctx.fillStyle = '#240c18';
+    ctx.fillRect(-20, -10, 12, 10);
+    ctx.fillRect(8, -10, 12, 10);
+    ctx.fillStyle = phase2 ? '#ffe58f' : '#ff9ebb';
+    ctx.fillRect(-16, -7, 6, 5);
+    ctx.fillRect(12, -7, 6, 5);
+    ctx.fillStyle = '#240c18';
+    ctx.fillRect(-14, 12, 28, 10);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-10, 12, 4, 4);
+    ctx.fillRect(6, 12, 4, 4);
   }
 
   ctx.restore();
 
-  // Ground Seismic Energy Arcs (replacing blocky rectangles!)
+  // Ground shockwaves
   for (const sw of b.shockwaves) {
     ctx.save();
-    const dir = sw.vx >= 0 ? 1 : -1;
-    ctx.translate(sw.x, GROUND_Y);
-    ctx.scale(dir, 1);
-    ctx.strokeStyle = '#ffe58f';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(-8, 0, 24, -Math.PI * 0.55, 0);
-    ctx.stroke();
-    ctx.strokeStyle = '#ff6b9d';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(-14, 0, 16, -Math.PI * 0.5, 0);
-    ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 130, 190, 0.85)';
+    ctx.fillRect(sw.x - 10, GROUND_Y - 22, 20, 22);
+    ctx.fillStyle = '#fff0f8';
+    ctx.fillRect(sw.x - 5, GROUND_Y - 28, 10, 8);
     ctx.restore();
   }
 }
