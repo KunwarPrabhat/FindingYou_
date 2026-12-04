@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/audio/soundengine.ts","./src/components/dialoguebox.tsx","./src/components/gamecanvas.tsx","./src/components/hudoverlay.tsx","./src/components/lettermodal.tsx","./src/data/story.ts","./src/game/levels.ts","./src/game/renderer.ts","./src/types/game.ts"],"version":"5.9.3"}
