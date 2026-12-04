@@ -203,61 +203,40 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         </button>
       </div>
 
-      {/* Refined, Big, Clear Cartoon Boss Health Bar */}
+      {/* Clean Boss Name + Health Bar at Top-Middle (no outer box, no extra text) */}
       {(scene === 'forgotten' || scene === 'boss') && boss.active && !boss.defeated && (
         <div
           style={{
             position: 'absolute',
-            top: '84px',
+            top: '16px',
             left: '50%',
             transform: 'translateX(-50%)',
-            width: '540px',
-            backgroundColor: 'rgba(24, 14, 36, 0.92)',
-            border: '4px solid #ffd1e3',
-            borderRadius: '14px',
-            padding: '10px 18px 12px',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.55)',
+            width: '440px',
+            textAlign: 'center',
           }}
         >
           <div
+            className="font-cartoon"
             style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              fontSize: '19px',
+              fontWeight: 700,
+              color: '#ffe58f',
+              letterSpacing: '0.5px',
+              textShadow: '0 2px 4px rgba(18, 8, 28, 0.95)',
               marginBottom: '6px',
             }}
           >
-            <span
-              className="font-cartoon"
-              style={{
-                fontSize: '20px',
-                fontWeight: 700,
-                color: '#ffe58f',
-                letterSpacing: '0.5px',
-                textShadow: '0 2px 0 #3a1238',
-              }}
-            >
-              {boss.name}
-            </span>
-            <span
-              className="font-cartoon"
-              style={{
-                fontSize: '15px',
-                fontWeight: 700,
-                color: '#ffd1e3',
-              }}
-            >
-              {Math.ceil(boss.hp)} / {boss.maxHp}
-            </span>
+            {boss.name}
           </div>
           <div
             style={{
               width: '100%',
-              height: '20px',
-              backgroundColor: '#2c173d',
-              border: '3px solid #7e529e',
+              height: '18px',
+              backgroundColor: 'rgba(32, 16, 48, 0.85)',
+              border: '3px solid #ffd1e3',
               borderRadius: '10px',
               overflow: 'hidden',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.45)',
             }}
           >
             <div
@@ -272,20 +251,6 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               }}
             />
           </div>
-          {scene === 'boss' && activeCrystals > 0 && (
-            <div
-              className="font-cartoon"
-              style={{
-                marginTop: '6px',
-                textAlign: 'center',
-                fontSize: '14px',
-                color: '#9be8ff',
-                textShadow: '0 1px 0 #180e24',
-              }}
-            >
-              ✨ {activeCrystals} Healing {activeCrystals === 1 ? 'Crystal' : 'Crystals'} Active — Break with Sword!
-            </div>
-          )}
         </div>
       )}
 

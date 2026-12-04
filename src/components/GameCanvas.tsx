@@ -362,7 +362,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   }, [spawnParticles, startDialogue]);
 
   const handleStartGame = useCallback(() => {
-    if (!playerNameRef.current.trim()) {
+    if (stateRef.current.phase === 'title' && !playerNameRef.current.trim()) {
       setNameError(true);
       return;
     }
@@ -1862,7 +1862,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              zIndex: 50,
+              zIndex: 60,
             }}
           >
             <div
