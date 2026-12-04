@@ -1297,15 +1297,28 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           const b = s.boss;
           if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - dt);
 
-          // Final Boss below 10% HP releases multiple blobs!
-          if (s.scene === 'boss' && !b.defeated && !s.bossBlobsSpawned && b.hp <= Math.ceil(b.maxHp * 0.1)) {
+          // Final Boss below 20% HP releases blobs on the ground AND on every platform!
+          if (s.scene === 'boss' && !b.defeated && !s.bossBlobsSpawned && b.hp <= Math.ceil(b.maxHp * 0.2)) {
             s.bossBlobsSpawned = true;
             soundEngine.playSfx('shake');
+            const platformBlobs = s.bossPlatforms.map((plat, idx) => ({
+              id: `bb_plat_${idx}`,
+              x: plat.x + plat.w / 2 - 15,
+              y: plat.y - 26,
+              vx: (idx % 2 === 0 ? 1 : -1) * 65,
+              minX: plat.x + 4,
+              maxX: plat.x + plat.w - 34,
+              w: 30,
+              h: 26,
+              hp: 2,
+              alive: true,
+              hitFlash: 0,
+              animTimer: 0,
+            }));
             s.blobs = [
-              { id: 'bb1', x: 220, y: GROUND_Y - 26, vx: 95, minX: 60, maxX: 460, w: 30, h: 26, hp: 2, alive: true, hitFlash: 0, animTimer: 0 },
-              { id: 'bb2', x: 420, y: GROUND_Y - 26, vx: -105, minX: 160, maxX: 680, w: 30, h: 26, hp: 2, alive: true, hitFlash: 0, animTimer: 0 },
-              { id: 'bb3', x: 700, y: GROUND_Y - 26, vx: 100, minX: 480, maxX: 980, w: 30, h: 26, hp: 2, alive: true, hitFlash: 0, animTimer: 0 },
-              { id: 'bb4', x: 920, y: GROUND_Y - 26, vx: -95, minX: 640, maxX: 1060, w: 30, h: 26, hp: 2, alive: true, hitFlash: 0, animTimer: 0 },
+              ...platformBlobs,
+              { id: 'bb_g1', x: 260, y: GROUND_Y - 26, vx: 95, minX: 60, maxX: 520, w: 30, h: 26, hp: 2, alive: true, hitFlash: 0, animTimer: 0 },
+              { id: 'bb_g2', x: 820, y: GROUND_Y - 26, vx: -95, minX: 560, maxX: 1050, w: 30, h: 26, hp: 2, alive: true, hitFlash: 0, animTimer: 0 },
             ];
             spawnParticles(b.x + b.w / 2, b.y + b.h / 2, 20, 'sparkle', ['#ff4d79', '#ffe58f'], 150);
           }

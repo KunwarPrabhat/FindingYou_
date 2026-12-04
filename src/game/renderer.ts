@@ -1316,13 +1316,26 @@ function drawBoss(ctx: CanvasRenderingContext2D, b: BossState, time: number) {
 
   ctx.restore();
 
-  // Ground shockwaves
+  // Ground Thorn Spike Wave (replacing rectangle blocks)
   for (const sw of b.shockwaves) {
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 130, 190, 0.85)';
-    ctx.fillRect(sw.x - 10, GROUND_Y - 22, 20, 22);
-    ctx.fillStyle = '#fff0f8';
-    ctx.fillRect(sw.x - 5, GROUND_Y - 28, 10, 8);
+    for (const [dx, h] of [[-10, 20], [0, 30], [10, 20]] as const) {
+      ctx.fillStyle = '#3d102a';
+      ctx.beginPath();
+      ctx.moveTo(sw.x + dx - 7, GROUND_Y);
+      ctx.lineTo(sw.x + dx, GROUND_Y - h);
+      ctx.lineTo(sw.x + dx + 7, GROUND_Y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#ff4d79';
+      ctx.beginPath();
+      ctx.moveTo(sw.x + dx - 4, GROUND_Y);
+      ctx.lineTo(sw.x + dx, GROUND_Y - h + 4);
+      ctx.lineTo(sw.x + dx + 4, GROUND_Y);
+      ctx.closePath();
+      ctx.fill();
+    }
     ctx.restore();
   }
 }
