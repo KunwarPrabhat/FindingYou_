@@ -70,30 +70,36 @@ export const INTRO_DIALOGUE: DialogueLine[] = [
   },
 ];
 
-// Page 1 in 4 parts
+// Page 1 in 5 parts
 export const PAGE_1_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 1 • 1/4',
+    partLabel: 'Page 1 • 1/5',
     text: 'Mmm, these are so sweet! Thank you, {{PLAYER_NAME}}. Now let me read you the first page of my letter...',
     emote: 'happy',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 1 • 2/4',
-    text: 'Ever since you walked into my life, even the quietest afternoons feel like cherry blossoms in spring.',
+    partLabel: 'Page 1 • 2/5',
+    text: 'Ever since I met you, I forgot what loneliness felt like and Your presence made even the most ordinary days feel special.',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 1 • 3/4',
-    text: 'I noticed the way your eyes light up at the smallest joys, and how your laugh makes every worry disappear.',
+    partLabel: 'Page 1 • 3/5',
+    text: 'And somehow, the world felt a little warmer, a little kinder, and a lot more beautiful with you in it.',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 1 • 4/4',
-    text: "There's still more I want to say... Could you find 10 more strawberries? The path to Blossom Ridge just opened!",
+    partLabel: 'Page 1 • 4/5',
+    text: "Even though we're so far apart, You came to save me here in my world",
+    emote: 'blush',
+  },
+  {
+    speaker: 'Nickkyy',
+    partLabel: 'Page 1 • 5/5',
+    text: "There's still more I want to say... but for that I'll be needing 10 more strawberries. The path to Blossom Ridge just opened!, will you bring it to me?",
     emote: 'excited',
   },
 ];
@@ -101,7 +107,7 @@ export const PAGE_1_DIALOGUE: DialogueLine[] = [
 export const KIDNAP_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    text: '{{PLAYER_NAME}}!! A weird UFO just beamed me up—HELP!!',
+    text: '{{PLAYER_NAME}}!! A weird UFO just beamed me, HELP!!',
     emote: 'scared',
   },
   {
@@ -113,7 +119,7 @@ export const KIDNAP_DIALOGUE: DialogueLine[] = [
 export const FORGOTTEN_INTRO_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    text: "{{PLAYER_NAME}}! I'm trapped up here in this hanging cage! Grab that glowing Sword on the ground!",
+    text: "{{PLAYER_NAME}}! I'm trapped up here in this hanging cage! Grab that glowing Sword on the ground and fight this monster.",
     emote: 'scared',
   },
   {
@@ -125,7 +131,7 @@ export const FORGOTTEN_INTRO_DIALOGUE: DialogueLine[] = [
 export const RESCUE_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    text: 'You actually fought a giant demon for me?! You are incredible, {{PLAYER_NAME}}!',
+    text: 'Omgggg you fought a deamon for me, I am so proud of you {{PLAYER_NAME}}!',
     emote: 'heart',
   },
   {
@@ -135,44 +141,76 @@ export const RESCUE_DIALOGUE: DialogueLine[] = [
   },
 ];
 
-// Page 2 in 5 parts
+// Page 2 in 6 parts
 export const PAGE_2_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 2 • 1/5',
+    partLabel: 'Page 2 • 1/6',
     text: 'Back in the sunlight... and you even held onto all 10 strawberries! Here is the second page of my letter...',
     emote: 'happy',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 2 • 2/5',
-    text: 'I feel safe whenever you are near, like coming home after a long journey under open skies.',
+    partLabel: 'Page 2 • 2/6',
+    text: 'I have been feeling this for a while now, You make me feel really safe and I really like how I can put my guard down when I am with you',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 2 • 3/5',
-    text: 'Every moment with you—even facing monsters together—becomes my favorite memory without trying.',
+    partLabel: 'Page 2 • 3/6',
+    text: "You never run away form uncomfortable conversations and that's one of the many special things about you.",
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 2 • 4/5',
-    text: 'You inspire me to be kinder, braver, and happier just by being wonderfully yourself.',
+    partLabel: 'Page 2 • 4/6',
+    text: 'Every moment with you even facing monsters together becomes my favorite memory without even trying.',
+    emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    partLabel: 'Page 2 • 5/6',
+    text: 'You inspire me to be kinder, and an emotionally mature human',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
-    partLabel: 'Page 2 • 5/5',
-    text: 'The deeper Cherry Blossom Meadow just opened! Watch out for thorns and collect 20 strawberries for the final page!',
+    partLabel: 'Page 2 • 6/6',
+    text: "There's a lot I wanna say but I am running low on strawberries can you get me another 20 of them? pleaseeee?? wath out for the blobs they will hurt you!!",
     emote: 'excited',
   },
 ];
 
+// Page 3 (5 parts) + Golden Portal Opens
 export const PORTAL_OPEN_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    text: "20 strawberries! Now there's one last thing I want to tell you. For that, I need the Golden Berry.",
+    partLabel: 'Page 3 • 1/5',
+    text: 'Thank you so muchh for the strawberries {{PLAYER_NAME}}, here is the third page of my letter',
+    emote: 'happy',
+  },
+  {
+    speaker: 'Nickkyy',
+    partLabel: 'Page 3 • 2/5',
+    text: "I have always been someone who struggles with remembering things and I genuienly don't kwow how I remember every tiny bit about you and the things we did together",
+    emote: 'blush',
+  },
+  {
+    speaker: 'Nickkyy',
+    partLabel: 'Page 3 • 3/5',
+    text: "And that surprises me a lot, but that is something I feel comfortable doing because it's you.",
+    emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    partLabel: 'Page 3 • 4/5',
+    text: "I don't know if you realise but I care for you a lot and I consider you really close to me like a lottt....",
+    emote: 'blush',
+  },
+  {
+    speaker: 'Nickkyy',
+    partLabel: 'Page 3 • 5/5',
+    text: 'And there is something I always wanted to say but I am afraid I need something form you..',
     emote: 'blush',
   },
   {
@@ -181,15 +219,20 @@ export const PORTAL_OPEN_DIALOGUE: DialogueLine[] = [
   },
   {
     speaker: 'Nickkyy',
-    text: 'Your Starlight Sword is still with you. Be careful—the final guardian is truly formidable!',
+    text: 'I need the Golden Berry, please be safe!!',
     emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    text: 'Your Starlight Sword is still with you. Be careful the final guardian is truly formidable!',
+    emote: 'excited',
   },
 ];
 
 export const FINAL_BOSS_INTRO_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Narrator',
-    text: 'Destroy the Healing Crystal in the top-right with your Sword first! Left-Click: Sword • F: Magic • Double-Space: Double Jump!',
+    text: 'Destroy the Healing Crystals with your Sword first! Left-Click: Sword • F: Magic • Double-Space: Double Jump!',
   },
 ];
 
@@ -201,17 +244,37 @@ export const PROPOSAL_DIALOGUE: DialogueLine[] = [
   },
   {
     speaker: 'Nickkyy',
-    text: 'Look at the sky—it turned golden just for this moment. I wrote three pages, but they all mean one thing.',
+    text: 'Look at the sky, it turned golden just for this moment. I wrote three pages, but they all mean one thing.',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: 'Through every meadow, every climb, and every storm... it was always you.',
+    text: 'Through everything we have been and and everything we are about to be in I want to be with you',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: '{{PLAYER_NAME}}, will you be mine forever?',
+    text: 'I want to be there for you whenever you need me. I want to be a part of your happiest moments and hold your hand through your darkest times.',
+    emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    text: '{{PLAYER_NAME}}',
+    emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    text: 'I Love You',
+    emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    text: 'Would you give me the privilege of loving you, not just from a distance, but by your side?',
+    emote: 'heart',
+  },
+  {
+    speaker: 'Nickkyy',
+    text: 'Will You be my girlfriend ?',
     emote: 'heart',
   },
 ];

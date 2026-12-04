@@ -1,6 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
-import { formatStoryText, PAGE_1_DIALOGUE, PAGE_2_DIALOGUE, PROPOSAL_DIALOGUE } from '../data/story';
+import { formatStoryText, PAGE_1_DIALOGUE, PAGE_2_DIALOGUE, PORTAL_OPEN_DIALOGUE, PROPOSAL_DIALOGUE } from '../data/story';
 
 interface LetterModalProps {
   open: boolean;
@@ -61,9 +61,9 @@ export const LetterModal: React.FC<LetterModalProps> = ({ open, playerName, onCl
 
         <div style={{ marginTop: '18px' }}>
           <h3 className="font-pixel" style={{ fontSize: '11px', color: '#7a5468', marginBottom: '8px' }}>
-            Page I — The things I noticed
+            Page I
           </h3>
-          {PAGE_1_DIALOGUE.slice(1, 3).map((d, i) => (
+          {PAGE_1_DIALOGUE.slice(1, 4).map((d, i) => (
             <p key={i} className="font-retro" style={{ fontSize: '23px', color: '#3c2a36', margin: '6px 0' }}>
               {formatStoryText(d.text, playerName)}
             </p>
@@ -72,9 +72,20 @@ export const LetterModal: React.FC<LetterModalProps> = ({ open, playerName, onCl
 
         <div style={{ marginTop: '18px' }}>
           <h3 className="font-pixel" style={{ fontSize: '11px', color: '#7a5468', marginBottom: '8px' }}>
-            Page II — The things I feel
+            Page II
           </h3>
-          {PAGE_2_DIALOGUE.slice(1, 4).map((d, i) => (
+          {PAGE_2_DIALOGUE.slice(1, 5).map((d, i) => (
+            <p key={i} className="font-retro" style={{ fontSize: '23px', color: '#3c2a36', margin: '6px 0' }}>
+              {formatStoryText(d.text, playerName)}
+            </p>
+          ))}
+        </div>
+
+        <div style={{ marginTop: '18px' }}>
+          <h3 className="font-pixel" style={{ fontSize: '11px', color: '#7a5468', marginBottom: '8px' }}>
+            Page III
+          </h3>
+          {PORTAL_OPEN_DIALOGUE.slice(1, 5).map((d, i) => (
             <p key={i} className="font-retro" style={{ fontSize: '23px', color: '#3c2a36', margin: '6px 0' }}>
               {formatStoryText(d.text, playerName)}
             </p>
@@ -83,7 +94,7 @@ export const LetterModal: React.FC<LetterModalProps> = ({ open, playerName, onCl
 
         <div style={{ marginTop: '18px', borderTop: '2px dashed #cbb38b', paddingTop: '14px' }}>
           <h3 className="font-pixel" style={{ fontSize: '11px', color: '#c94c76', marginBottom: '8px' }}>
-            Page III — It was always you
+            It was always you
           </h3>
           {PROPOSAL_DIALOGUE.slice(1).map((d, i) => (
             <p key={i} className="font-retro" style={{ fontSize: '24px', color: '#3c2a36', margin: '6px 0' }}>
