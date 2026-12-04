@@ -181,7 +181,7 @@ export const PAGE_2_DIALOGUE: DialogueLine[] = [
   },
 ];
 
-// Page 3 (5 parts) + Golden Portal Opens
+// Page 3 (5 parts)
 export const PORTAL_OPEN_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
@@ -213,19 +213,24 @@ export const PORTAL_OPEN_DIALOGUE: DialogueLine[] = [
     text: 'And there is something I always wanted to say but I am afraid I need something form you..',
     emote: 'blush',
   },
-  {
-    speaker: 'Narrator',
-    text: 'The ground trembles... A radiant portal shimmers open beside the blossom tree!',
-  },
+];
+
+// Phase 7: Golden Portal Opens (plays right after portal appears!)
+export const GOLDEN_PORTAL_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    text: 'I need the Golden Berry, please be safe!!',
+    text: 'I need the Golden Berry, You will find it after defeating the Elder Guardian !!',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
     text: 'Your Starlight Sword is still with you. Be careful the final guardian is truly formidable!',
     emote: 'excited',
+  },
+  {
+    speaker: 'Nickkyy',
+    text: 'I will be waiting for you.',
+    emote: 'blush',
   },
 ];
 

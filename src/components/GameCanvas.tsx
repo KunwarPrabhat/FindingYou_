@@ -4,6 +4,7 @@ import {
   CHAPTERS,
   FINAL_BOSS_INTRO_DIALOGUE,
   FORGOTTEN_INTRO_DIALOGUE,
+  GOLDEN_PORTAL_DIALOGUE,
   INTRO_DIALOGUE,
   KIDNAP_DIALOGUE,
   PAGE_1_DIALOGUE,
@@ -421,52 +422,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     });
   }, [startDialogue]);
 
-  // Temporary Developer Shortcut: Jump straight to the Final Boss Level
-  const handleDevJumpToFinalLevel = useCallback(() => {
-    soundEngine.unlock();
-    soundEngine.playMusic('boss');
-    const s = stateRef.current;
-    s.scene = 'boss';
-    s.chapter = 6;
-    s.portalOpen = false;
-    s.portalX = 105;
-    s.portalY = GROUND_Y - 48;
-    s.player.x = 120;
-    s.player.y = GROUND_Y - 47;
-    s.player.vx = 0;
-    s.player.vy = 0;
-    s.player.hearts = 6;
-    s.player.maxHearts = 6;
-    s.player.hasSword = true;
-    s.player.hasDiamondSword = true;
-    s.cameraX = 0;
-    s.cameraY = 0;
-    s.cameraZoom = 1;
-    s.targetZoom = 1;
-    s.cameraFocusOverride = null;
-    s.projectiles = [];
-    s.blobs = [];
-    s.bossBlobsSpawned = false;
-    s.crystals = [
-      { active: true, x: 145, y: 175, hp: 6, maxHp: 6, hitFlash: 0, healTimer: 0 },
-      { active: true, x: 975, y: 175, hp: 6, maxHp: 6, hitFlash: 0, healTimer: 0 },
-    ];
-    s.boss = createBoss('thornfiend');
-    s.phase = 'playing';
-
-    setScene('boss');
-    setChapter(6);
-    setHearts(6);
-    setMaxHearts(6);
-    setHasSword(true);
-    setHasDiamondSword(true);
-    setHasGoldenBerry(false);
-    setActiveCrystalsHud(2);
-    setBossHud({ ...s.boss });
-    setHudVisible(true);
-    setPhase('playing');
-  }, []);
-
   const handleInteract = useCallback(() => {
     const s = stateRef.current;
     if (s.phase !== 'playing') return;
@@ -690,21 +645,23 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           });
         } else if (s.chapter === 5 && s.berriesCollected >= 20) {
           beginDropoff(10, false, () => {
-            s.portalOpen = true;
-            s.portalColor = 'pink';
-            s.portalX = 110;
-            s.portalY = GROUND_Y - 48;
-            // Nickkyy drops the Diamond Sword!
-            s.diamondSwordPickup = { active: true, x: s.nickkyy.x - 46, y: GROUND_Y - 26 };
-            s.shakeTimer = 0.8;
-            soundEngine.playSfx('shake');
-            window.setTimeout(() => soundEngine.playSfx('portal'), 300);
-            spawnParticles(110, GROUND_Y - 48, 22, 'sparkle', ['#ffe58f', '#ffd1e3', '#ffffff'], 140);
-            spawnParticles(s.nickkyy.x - 46, GROUND_Y - 26, 16, 'sparkle', ['#00e5ff', '#ffffff'], 110);
-
+            // Phase 6: Page 3 (5 parts), THEN portal appears, THEN Phase 7 dialogue!
             startDialogue(PORTAL_OPEN_DIALOGUE, () => {
-              stateRef.current.phase = 'playing';
-              setPhase('playing');
+              s.portalOpen = true;
+              s.portalColor = 'pink';
+              s.portalX = 110;
+              s.portalY = GROUND_Y - 48;
+              s.diamondSwordPickup = { active: true, x: s.nickkyy.x - 46, y: GROUND_Y - 26 };
+              s.shakeTimer = 0.8;
+              soundEngine.playSfx('shake');
+              window.setTimeout(() => soundEngine.playSfx('portal'), 300);
+              spawnParticles(110, GROUND_Y - 48, 22, 'sparkle', ['#ffe58f', '#ffd1e3', '#ffffff'], 140);
+              spawnParticles(s.nickkyy.x - 46, GROUND_Y - 26, 16, 'sparkle', ['#00e5ff', '#ffffff'], 110);
+
+              startDialogue(GOLDEN_PORTAL_DIALOGUE, () => {
+                stateRef.current.phase = 'playing';
+                setPhase('playing');
+              });
             });
           });
         } else if (s.chapter === 7 && s.hasGoldenBerry) {
@@ -1995,39 +1952,21 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   </div>
                 )}
               </div>
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <button
-                  onClick={handleStartGame}
-                  className="font-pixel"
-                  style={{
-                    backgroundColor: '#e86f96',
-                    color: '#fff9f2',
-                    border: '3px solid #523846',
-                    boxShadow: '4px 4px 0px #523846',
-                    padding: '14px 28px',
-                    fontSize: '13px',
-                    cursor: 'pointer',
-                  }}
-                >
-                  START JOURNEY ♥
-                </button>
-                <button
-                  onClick={handleDevJumpToFinalLevel}
-                  className="font-cartoon"
-                  style={{
-                    backgroundColor: '#5ce1e6',
-                    color: '#1e1333',
-                    border: '3px solid #523846',
-                    boxShadow: '4px 4px 0px #523846',
-                    padding: '10px 18px',
-                    fontSize: '15px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  ⚡ DEV: FINAL LEVEL
-                </button>
-              </div>
+              <button
+                onClick={handleStartGame}
+                className="font-pixel"
+                style={{
+                  backgroundColor: '#e86f96',
+                  color: '#fff9f2',
+                  border: '3px solid #523846',
+                  boxShadow: '4px 4px 0px #523846',
+                  padding: '14px 28px',
+                  fontSize: '13px',
+                  cursor: 'pointer',
+                }}
+              >
+                START JOURNEY ♥
+              </button>
               <div className="font-retro" style={{ fontSize: '18px', color: '#8f6b7a', marginTop: '18px' }}>
                 Move: A/D • Sprint: Shift • Double Jump: Space (x2) • Interact: E • Sword: Click • Magic: F
               </div>
