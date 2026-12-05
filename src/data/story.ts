@@ -81,19 +81,19 @@ export const PAGE_1_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 1 • 2/5',
-    text: 'Ever since I met you, I forgot what loneliness felt like and Your presence made even the most ordinary days feel special.',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 1 • 3/5',
-    text: 'And somehow, the world felt a little warmer, a little kinder, and a lot more beautiful with you in it.',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 1 • 4/5',
-    text: "Even though we're so far apart, You came to save me here in my world",
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
@@ -152,25 +152,25 @@ export const PAGE_2_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 2 • 2/6',
-    text: 'I have been feeling this for a while now, You make me feel really safe and I really like how I can put my guard down when I am with you',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 2 • 3/6',
-    text: "You never run away form uncomfortable conversations and that's one of the many special things about you.",
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 2 • 4/6',
-    text: 'Every moment with you even facing monsters together becomes my favorite memory without even trying.',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 2 • 5/6',
-    text: 'You inspire me to be kinder, and an emotionally mature human',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
@@ -192,19 +192,19 @@ export const PORTAL_OPEN_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 3 • 2/5',
-    text: "I have always been someone who struggles with remembering things and I genuienly don't kwow how I remember every tiny bit about you and the things we did together",
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 3 • 3/5',
-    text: "And that surprises me a lot, but that is something I feel comfortable doing because it's you.",
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
     partLabel: 'Page 3 • 4/5',
-    text: "I don't know if you realise but I care for you a lot and I consider you really close to me like a lottt....",
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
@@ -244,37 +244,37 @@ export const FINAL_BOSS_INTRO_DIALOGUE: DialogueLine[] = [
 export const PROPOSAL_DIALOGUE: DialogueLine[] = [
   {
     speaker: 'Nickkyy',
-    text: 'The Golden Berry... You crossed dimensions and conquered everything just for us, {{PLAYER_NAME}}.',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'blush',
   },
   {
     speaker: 'Nickkyy',
-    text: 'Look at the sky, it turned golden just for this moment. I wrote three pages, but they all mean one thing.',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: 'Through everything we have been and and everything we are about to be in I want to be with you',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: 'I want to be there for you whenever you need me. I want to be a part of your happiest moments and hold your hand through your darkest times.',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: '{{PLAYER_NAME}}',
+    text: 'meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: 'I Love You',
+    text: 'meow meow meow',
     emote: 'heart',
   },
   {
     speaker: 'Nickkyy',
-    text: 'Would you give me the privilege of loving you, not just from a distance, but by your side?',
+    text: 'meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow',
     emote: 'heart',
   },
   {

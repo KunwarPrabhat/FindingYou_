@@ -1,3 +1,1 @@
-
-## Play 
- **[Play Finding You](https://kunwarprabhat.github.io/FindingYou/)**
+https://kunwarprabhat.github.io/FindingYou_/
