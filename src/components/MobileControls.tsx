@@ -384,7 +384,24 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
           gap: 'clamp(12px, 2cqw, 24px)',
         }}
       >
-        {/* Top Row: SWORD (if unlocked) + MAGIC (directly above JUMP) */}
+        {/* Top Row: E (left) + MAGIC (directly above JUMP) */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'flex-end',
+            gap: 'clamp(12px, 2cqw, 24px)',
+          }}
+        >
+          <PinkButton label="E" size="sm" variant="interact" onPressStart={onInteract}>
+            <FaHandSparkles style={{ fontSize: 'clamp(15px, 2.4cqw, 27px)' }} />
+          </PinkButton>
+          <PinkButton label="MAGIC" size="md" variant="magic" onPressStart={onMagic}>
+            <FaMagic style={{ fontSize: 'clamp(17px, 2.8cqw, 32px)' }} />
+          </PinkButton>
+        </div>
+
+        {/* Bottom Row: SWORD (if unlocked) + JUMP side by side */}
         <div
           style={{
             display: 'flex',
@@ -398,23 +415,6 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
               <GiBroadsword style={{ fontSize: 'clamp(18px, 3cqw, 34px)' }} />
             </PinkButton>
           )}
-          <PinkButton label="MAGIC" size="md" variant="magic" onPressStart={onMagic}>
-            <FaMagic style={{ fontSize: 'clamp(17px, 2.8cqw, 32px)' }} />
-          </PinkButton>
-        </div>
-
-        {/* Bottom Row: E (smaller) + JUMP (bigger) side by side */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'flex-end',
-            gap: 'clamp(12px, 2cqw, 24px)',
-          }}
-        >
-          <PinkButton label="E" size="sm" variant="interact" onPressStart={onInteract}>
-            <FaHandSparkles style={{ fontSize: 'clamp(15px, 2.4cqw, 27px)' }} />
-          </PinkButton>
           <PinkButton
             label="JUMP"
             size="lg"
