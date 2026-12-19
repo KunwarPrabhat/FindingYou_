@@ -245,13 +245,34 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const keysRef = useRef<Record<string, boolean>>({});
   const lastHorizontalRef = useRef<'left' | 'right' | null>(null);
 
-  const startDialogue = useCallback((lines: DialogueLine[], onDone?: () => void) => {
-    stateRef.current.phase = 'dialogue';
+  const clearHeldInputs = useCallback(() => {
+    keysRef.current['ArrowLeft'] = false;
+    keysRef.current['ArrowRight'] = false;
+    keysRef.current['KeyA'] = false;
+    keysRef.current['KeyD'] = false;
+    keysRef.current['ShiftLeft'] = false;
+    keysRef.current['ShiftRight'] = false;
+    lastHorizontalRef.current = null;
     stateRef.current.player.vx = 0;
-    stateRef.current.dialogueCallback = onDone ?? null;
-    setDialogueLines(lines);
-    setPhase('dialogue');
+    stateRef.current.player.sprinting = false;
   }, []);
+
+  const startDialogue = useCallback(
+    (lines: DialogueLine[], onDone?: () => void) => {
+      clearHeldInputs();
+      stateRef.current.phase = 'dialogue';
+      stateRef.current.dialogueCallback = onDone ?? null;
+      setDialogueLines(lines);
+      setPhase('dialogue');
+    },
+    [clearHeldInputs]
+  );
+
+  useEffect(() => {
+    if (phase !== 'playing') {
+      clearHeldInputs();
+    }
+  }, [phase, clearHeldInputs]);
 
   const spawnParticles = useCallback(
     (x: number, y: number, count: number, type: Particle['type'], colors: string[], speed = 90) => {

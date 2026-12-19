@@ -155,33 +155,52 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
   const [dragging, setDragging] = useState(false);
   const [sprinting, setSprinting] = useState(false);
 
+  const moveLeftEndRef = useRef(onMoveLeftEnd);
+  const moveRightEndRef = useRef(onMoveRightEnd);
+  const sprintChangeRef = useRef(onSprintChange);
+  moveLeftEndRef.current = onMoveLeftEnd;
+  moveRightEndRef.current = onMoveRightEnd;
+  sprintChangeRef.current = onSprintChange;
+
+  React.useEffect(() => {
+    return () => {
+      if (dirRef.current === 'left') moveLeftEndRef.current();
+      if (dirRef.current === 'right') moveRightEndRef.current();
+      if (sprintRef.current) sprintChangeRef.current(false);
+      dirRef.current = null;
+      sprintRef.current = false;
+    };
+  }, []);
+
   const updateJoystick = (clientX: number, clientY: number) => {
     const el = baseRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const maxR = rect.width * 0.42;
+    const circleRadius = rect.width * 0.5;
+    const maxKnobR = rect.width * 0.48;
 
-    let dx = clientX - cx;
-    let dy = clientY - cy;
-    const dist = Math.hypot(dx, dy);
+    const rawDx = clientX - cx;
+    const rawDy = clientY - cy;
+    const rawDist = Math.hypot(rawDx, rawDy);
 
-    if (dist > maxR && dist > 0) {
-      dx = (dx / dist) * maxR;
-      dy = (dy / dist) * maxR;
+    let knobDx = rawDx;
+    let knobDy = rawDy;
+    if (rawDist > maxKnobR && rawDist > 0) {
+      knobDx = (rawDx / rawDist) * maxKnobR;
+      knobDy = (rawDy / rawDist) * maxKnobR;
     }
 
-    setKnobPos({ x: dx, y: dy });
+    setKnobPos({ x: knobDx, y: knobDy });
 
-    const clampedDist = Math.min(dist, maxR);
-    const deadzoneX = maxR * 0.12;
-    const radialDeadzone = maxR * 0.15;
+    const deadzoneX = circleRadius * 0.14;
+    const radialDeadzone = circleRadius * 0.18;
 
     let nextDir: 'left' | 'right' | null = null;
-    if (clampedDist > radialDeadzone) {
-      if (dx < -deadzoneX) nextDir = 'left';
-      else if (dx > deadzoneX) nextDir = 'right';
+    if (rawDist > radialDeadzone) {
+      if (rawDx < -deadzoneX) nextDir = 'left';
+      else if (rawDx > deadzoneX) nextDir = 'right';
     }
 
     if (nextDir !== dirRef.current) {
@@ -192,7 +211,9 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
       dirRef.current = nextDir;
     }
 
-    const nextSprint = nextDir !== null && clampedDist >= maxR * 0.65;
+    // Only sprint when the finger is stretched noticeably past the outer circle
+    const sprintThreshold = circleRadius * 1.25;
+    const nextSprint = nextDir !== null && rawDist >= sprintThreshold;
     if (nextSprint !== sprintRef.current) {
       sprintRef.current = nextSprint;
       setSprinting(nextSprint);
@@ -292,18 +313,6 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
           transition: 'border-color 150ms ease, box-shadow 150ms ease, background 150ms ease',
         }}
       >
-        {/* Inner Sprint-Threshold Ring */}
-        <div
-          style={{
-            position: 'absolute',
-            width: '65%',
-            height: '65%',
-            borderRadius: '50%',
-            border: '1.5px dashed rgba(255, 255, 255, 0.45)',
-            pointerEvents: 'none',
-          }}
-        />
-
         {/* 360° Translucent Joystick Knob */}
         <div
           style={{
