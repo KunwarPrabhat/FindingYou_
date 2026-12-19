@@ -38,7 +38,6 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   hearts,
   maxHearts,
   boss,
-  activeCrystals,
   muted,
   onToggleMute,
   isTouchDevice = false,
@@ -62,29 +61,36 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       <div
         style={{
           position: 'absolute',
-          top: '16px',
-          left: '16px',
+          top: 'clamp(6px, 1.4cqw, 16px)',
+          left: 'clamp(6px, 1.4cqw, 16px)',
           display: 'flex',
           alignItems: 'center',
-          gap: '16px',
+          gap: 'clamp(6px, 1.3cqw, 16px)',
           backgroundColor: 'rgba(64, 46, 70, 0.9)',
-          border: '3px solid #96c49b',
-          borderRadius: '10px',
-          padding: '10px 18px',
-          boxShadow: '4px 4px 0px rgba(32, 20, 36, 0.45)',
+          border: 'clamp(1.5px, 0.27cqw, 3px) solid #96c49b',
+          borderRadius: 'clamp(6px, 0.9cqw, 10px)',
+          padding: 'clamp(4px, 0.85cqw, 10px) clamp(8px, 1.5cqw, 18px)',
+          boxShadow: '3px 3px 0px rgba(32, 20, 36, 0.45)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(4px, 0.7cqw, 8px)' }}>
           {chapter === 4 ? (
-            <GiKey size={24} color={hasGoldenKey ? '#ffd644' : '#c9b8d9'} />
+            <GiKey
+              style={{ width: 'clamp(13px, 2.1cqw, 24px)', height: 'clamp(13px, 2.1cqw, 24px)' }}
+              color={hasGoldenKey ? '#ffd644' : '#c9b8d9'}
+            />
           ) : (
-            <GiStrawberry size={24} color={chapter >= 6 ? '#ffd644' : '#ff5c8a'} />
+            <GiStrawberry
+              style={{ width: 'clamp(13px, 2.1cqw, 24px)', height: 'clamp(13px, 2.1cqw, 24px)' }}
+              color={chapter >= 6 ? '#ffd644' : '#ff5c8a'}
+            />
           )}
           <span
             className="font-cartoon"
             style={{
-              fontSize: '20px',
+              fontSize: 'clamp(11px, 1.78cqw, 20px)',
               fontWeight: 700,
+              whiteSpace: 'nowrap',
               color:
                 (chapter >= 6 && hasGoldenBerry) || (chapter === 4 && hasGoldenKey)
                   ? '#ffe58f'
@@ -104,24 +110,31 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         </div>
 
         {/* 6 Hearts with smooth fractional fill (25%, 50%, 75%, 100%) */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(2px, 0.5cqw, 6px)' }}>
           {Array.from({ length: maxHearts }).map((_, i) => {
             const fill = Math.max(0, Math.min(1, hearts - i));
             const rightClip = Math.round((1 - fill) * 100);
             return (
-              <div key={i} style={{ position: 'relative', width: '22px', height: '22px' }}>
+              <div
+                key={i}
+                style={{
+                  position: 'relative',
+                  width: 'clamp(11px, 1.95cqw, 22px)',
+                  height: 'clamp(11px, 1.95cqw, 22px)',
+                }}
+              >
                 <FaRegHeart
-                  size={22}
                   color="rgba(255, 255, 255, 0.35)"
-                  style={{ position: 'absolute', inset: 0 }}
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
                 />
                 {fill > 0 && (
                   <FaHeart
-                    size={22}
                     color="#ff4d84"
                     style={{
                       position: 'absolute',
                       inset: 0,
+                      width: '100%',
+                      height: '100%',
                       clipPath: `inset(0 ${rightClip}% 0 0)`,
                       filter: 'drop-shadow(0 2px 0 #7a1c38)',
                     }}
@@ -138,16 +151,22 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '4px',
+              gap: 'clamp(2px, 0.35cqw, 4px)',
               backgroundColor: hasDiamondSword ? 'rgba(0, 229, 255, 0.24)' : 'rgba(130, 230, 255, 0.2)',
               border: hasDiamondSword ? '2px solid #00e5ff' : '2px solid #9be8ff',
               borderRadius: '6px',
-              padding: '3px 8px',
+              padding: 'clamp(2px, 0.27cqw, 3px) clamp(4px, 0.7cqw, 8px)',
             }}
           >
-            <GiBroadsword size={20} color={hasDiamondSword ? '#70f8ff' : '#d4f7ff'} />
+            <GiBroadsword
+              style={{ width: 'clamp(11px, 1.78cqw, 20px)', height: 'clamp(11px, 1.78cqw, 20px)' }}
+              color={hasDiamondSword ? '#70f8ff' : '#d4f7ff'}
+            />
             {hasDiamondSword && (
-              <span className="font-cartoon" style={{ fontSize: '12px', color: '#70f8ff', fontWeight: 700 }}>
+              <span
+                className="font-cartoon"
+                style={{ fontSize: 'clamp(8px, 1.07cqw, 12px)', color: '#70f8ff', fontWeight: 700 }}
+              >
                 +25%
               </span>
             )}
@@ -155,104 +174,125 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         )}
       </div>
 
-      {/* Top-Right: Crisp Current Quest & Sound Toggle */}
+      {/* Top-Right: Crisp Current Quest & Sound / Fullscreen Toggles */}
       <div
         style={{
           position: 'absolute',
-          top: '16px',
-          right: '16px',
+          top: 'clamp(6px, 1.4cqw, 16px)',
+          right: 'clamp(6px, 1.4cqw, 16px)',
           display: 'flex',
           alignItems: 'flex-start',
-          gap: '10px',
+          gap: 'clamp(4px, 0.85cqw, 10px)',
         }}
       >
         <div
           style={{
             backgroundColor: '#fff5dc',
-            border: '3px solid #6b4c5e',
-            borderRadius: '10px',
-            padding: '8px 16px',
-            boxShadow: '4px 4px 0px rgba(42, 24, 40, 0.45)',
+            border: 'clamp(1.5px, 0.27cqw, 3px) solid #6b4c5e',
+            borderRadius: 'clamp(6px, 0.9cqw, 10px)',
+            padding: 'clamp(4px, 0.7cqw, 8px) clamp(8px, 1.4cqw, 16px)',
+            boxShadow: '3px 3px 0px rgba(42, 24, 40, 0.45)',
             textAlign: 'right',
-            maxWidth: '350px',
+            maxWidth: 'clamp(130px, 31cqw, 350px)',
           }}
         >
           <div
             className="font-cartoon"
-            style={{ fontSize: '12px', fontWeight: 700, color: '#a86b82', letterSpacing: '0.6px' }}
+            style={{
+              fontSize: 'clamp(7px, 1.05cqw, 12px)',
+              fontWeight: 700,
+              color: '#a86b82',
+              letterSpacing: '0.5px',
+            }}
           >
             CURRENT QUEST
           </div>
-          <div className="font-cartoon" style={{ fontSize: '17px', fontWeight: 600, color: '#3c2a36', lineHeight: 1.2 }}>
+          <div
+            className="font-cartoon"
+            style={{
+              fontSize: 'clamp(9px, 1.5cqw, 17px)',
+              fontWeight: 600,
+              color: '#3c2a36',
+              lineHeight: 1.18,
+            }}
+          >
             {meta.quest}
           </div>
         </div>
 
+        <button
+          onClick={onToggleMute}
+          title={muted ? 'Unmute Music & SFX' : 'Mute Music & SFX'}
+          style={{
+            pointerEvents: 'auto',
+            backgroundColor: '#fff5dc',
+            border: 'clamp(1.5px, 0.27cqw, 3px) solid #6b4c5e',
+            borderRadius: 'clamp(6px, 0.9cqw, 10px)',
+            boxShadow: '3px 3px 0px rgba(42, 24, 40, 0.45)',
+            padding: 'clamp(5px, 0.85cqw, 10px)',
+            cursor: 'pointer',
+            color: '#523846',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {muted ? (
+            <FaVolumeMute style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+          ) : (
+            <FaVolumeUp style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+          )}
+        </button>
+
+        {isTouchDevice && onToggleFullscreen && (
           <button
-            onClick={onToggleMute}
-            title={muted ? 'Unmute Music & SFX' : 'Mute Music & SFX'}
+            onClick={onToggleFullscreen}
+            title={isFullscreen ? 'Exit Full Screen' : 'Full Screen'}
             style={{
               pointerEvents: 'auto',
-              backgroundColor: '#fff5dc',
-              border: '3px solid #6b4c5e',
-              borderRadius: '10px',
-              boxShadow: '4px 4px 0px rgba(42, 24, 40, 0.45)',
-              padding: '10px',
+              background: 'linear-gradient(145deg, #ffd6e8, #ff96c2)',
+              border: 'clamp(1.5px, 0.27cqw, 3px) solid #d64d84',
+              borderRadius: 'clamp(6px, 0.9cqw, 10px)',
+              boxShadow: '3px 3px 0px rgba(140, 34, 82, 0.35)',
+              padding: 'clamp(5px, 0.85cqw, 10px)',
               cursor: 'pointer',
-              color: '#523846',
+              color: '#7a1945',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              transition: 'transform 130ms cubic-bezier(0.34, 1.56, 0.64, 1)',
             }}
           >
-            {muted ? <FaVolumeMute size={20} /> : <FaVolumeUp size={20} />}
+            {isFullscreen ? (
+              <FaCompress style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+            ) : (
+              <FaExpand style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+            )}
           </button>
-
-          {isTouchDevice && onToggleFullscreen && (
-            <button
-              onClick={onToggleFullscreen}
-              title={isFullscreen ? 'Exit Full Screen' : 'Full Screen'}
-              style={{
-                pointerEvents: 'auto',
-                background: 'linear-gradient(145deg, #ffd6e8, #ff96c2)',
-                border: '3px solid #d64d84',
-                borderRadius: '10px',
-                boxShadow: '4px 4px 0px rgba(140, 34, 82, 0.35)',
-                padding: '10px',
-                cursor: 'pointer',
-                color: '#7a1945',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'transform 130ms cubic-bezier(0.34, 1.56, 0.64, 1)',
-              }}
-            >
-              {isFullscreen ? <FaCompress size={20} /> : <FaExpand size={20} />}
-            </button>
-          )}
+        )}
       </div>
 
-      {/* Clean Boss Name + Health Bar at Top-Middle (no outer box, no extra text) */}
+      {/* Clean Boss Name + Health Bar at Top-Middle */}
       {(scene === 'forgotten' || scene === 'boss') && boss.active && !boss.defeated && (
         <div
           style={{
             position: 'absolute',
-            top: '16px',
+            top: 'clamp(6px, 1.4cqw, 16px)',
             left: '50%',
             transform: 'translateX(-50%)',
-            width: '440px',
+            width: 'clamp(160px, 39cqw, 440px)',
             textAlign: 'center',
           }}
         >
           <div
             className="font-cartoon"
             style={{
-              fontSize: '19px',
+              fontSize: 'clamp(10px, 1.7cqw, 19px)',
               fontWeight: 700,
               color: '#ffe58f',
-              letterSpacing: '0.5px',
+              letterSpacing: '0.4px',
               textShadow: '0 2px 4px rgba(18, 8, 28, 0.95)',
-              marginBottom: '6px',
+              marginBottom: 'clamp(3px, 0.5cqw, 6px)',
             }}
           >
             {boss.name}
@@ -260,9 +300,9 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           <div
             style={{
               width: '100%',
-              height: '18px',
+              height: 'clamp(9px, 1.6cqw, 18px)',
               backgroundColor: 'rgba(32, 16, 48, 0.85)',
-              border: '3px solid #ffd1e3',
+              border: 'clamp(1.5px, 0.27cqw, 3px) solid #ffd1e3',
               borderRadius: '10px',
               overflow: 'hidden',
               boxShadow: '0 4px 12px rgba(0, 0, 0, 0.45)',
@@ -291,7 +331,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             position: 'absolute',
             bottom: '10px',
             left: '16px',
-            fontSize: '15px',
+            fontSize: 'clamp(11px, 1.34cqw, 15px)',
             fontWeight: 600,
             color: 'rgba(255, 248, 242, 0.95)',
             textShadow: '0 2px 4px rgba(24, 12, 28, 0.9)',

@@ -46,10 +46,10 @@ const PinkButton: React.FC<PinkButtonProps> = ({
 
   const dim =
     size === 'lg'
-      ? 'clamp(62px, 12.5vmin, 86px)'
+      ? 'clamp(38px, 6.8cqw, 78px)'
       : size === 'sm'
-        ? 'clamp(42px, 8.5vmin, 58px)'
-        : 'clamp(52px, 10.5vmin, 72px)';
+        ? 'clamp(28px, 4.8cqw, 56px)'
+        : 'clamp(34px, 5.8cqw, 68px)';
 
   const isActivated = pressed || active;
 
@@ -107,14 +107,16 @@ const PinkButton: React.FC<PinkButtonProps> = ({
       onContextMenu={(e) => e.preventDefault()}
       className="mobile-pink-btn font-cartoon"
       style={{
-        width: variant === 'sprint' ? 'clamp(76px, 16vmin, 108px)' : dim,
-        height: variant === 'sprint' ? 'clamp(34px, 6.5vmin, 44px)' : dim,
+        width: variant === 'sprint' ? 'clamp(58px, 9.5cqw, 108px)' : dim,
+        height: variant === 'sprint' ? 'clamp(22px, 3.6cqw, 42px)' : dim,
         borderRadius: variant === 'sprint' ? '999px' : '50%',
         background: gradients[variant],
-        border: isActivated ? '2.5px solid #fff7fb' : '2.5px solid rgba(255, 255, 255, 0.88)',
+        border: isActivated
+          ? 'clamp(1.5px, 0.25cqw, 3px) solid #fff7fb'
+          : 'clamp(1.5px, 0.25cqw, 3px) solid rgba(255, 255, 255, 0.88)',
         boxShadow: isActivated
           ? '0 0 18px rgba(255, 105, 168, 0.85), inset 0 2px 6px rgba(255, 255, 255, 0.65)'
-          : '0 6px 16px rgba(173, 44, 102, 0.35), inset 0 3px 6px rgba(255, 255, 255, 0.75)',
+          : '0 4px 14px rgba(173, 44, 102, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.75)',
         color: isActivated ? '#ffffff' : '#8c2252',
         display: 'flex',
         flexDirection: 'column',
@@ -139,9 +141,9 @@ const PinkButton: React.FC<PinkButtonProps> = ({
       {label && variant !== 'sprint' && (
         <span
           style={{
-            fontSize: 'clamp(9px, 1.8vmin, 11px)',
+            fontSize: 'clamp(7px, 0.95cqw, 11px)',
             fontWeight: 700,
-            letterSpacing: '0.3px',
+            letterSpacing: '0.2px',
             lineHeight: 1,
             opacity: 0.92,
           }}
@@ -184,9 +186,9 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         display: 'flex',
         alignItems: 'flex-end',
         justifyContent: 'space-between',
-        paddingLeft: 'max(14px, env(safe-area-inset-left))',
-        paddingRight: 'max(14px, env(safe-area-inset-right))',
-        paddingBottom: 'max(14px, env(safe-area-inset-bottom))',
+        paddingLeft: 'max(clamp(10px, 1.8cqw, 22px), env(safe-area-inset-left))',
+        paddingRight: 'max(clamp(10px, 1.8cqw, 22px), env(safe-area-inset-right))',
+        paddingBottom: 'max(clamp(10px, 1.8cqw, 22px), env(safe-area-inset-bottom))',
       }}
     >
       {/* Left Cluster: Sprint toggle + Left / Right Movement Buttons */}
@@ -196,21 +198,25 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 'clamp(8px, 1.6vmin, 14px)',
+          gap: 'clamp(6px, 1cqw, 12px)',
         }}
       >
-        <PinkButton
-          variant="sprint"
-          active={sprintOn}
-          onPressStart={toggleSprint}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: 'clamp(11px, 2.2vmin, 14px)', fontWeight: 700 }}>
-            <FaBolt size={12} />
+        <PinkButton variant="sprint" active={sprintOn} onPressStart={toggleSprint}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'clamp(3px, 0.45cqw, 6px)',
+              fontSize: 'clamp(8px, 1.15cqw, 13px)',
+              fontWeight: 700,
+            }}
+          >
+            <FaBolt style={{ fontSize: 'clamp(8px, 1.05cqw, 12px)' }} />
             <span>{sprintOn ? 'SPRINT ON' : 'SPRINT'}</span>
           </div>
         </PinkButton>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(10px, 2.2vmin, 18px)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.4cqw, 16px)' }}>
           <PinkButton
             label="LEFT"
             size="lg"
@@ -218,7 +224,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             onPressStart={onMoveLeftStart}
             onPressEnd={onMoveLeftEnd}
           >
-            <FaChevronLeft style={{ fontSize: 'clamp(18px, 4vmin, 26px)' }} />
+            <FaChevronLeft style={{ fontSize: 'clamp(13px, 2.2cqw, 25px)' }} />
           </PinkButton>
           <PinkButton
             label="RIGHT"
@@ -227,7 +233,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             onPressStart={onMoveRightStart}
             onPressEnd={onMoveRightEnd}
           >
-            <FaChevronRight style={{ fontSize: 'clamp(18px, 4vmin, 26px)' }} />
+            <FaChevronRight style={{ fontSize: 'clamp(13px, 2.2cqw, 25px)' }} />
           </PinkButton>
         </div>
       </div>
@@ -239,37 +245,22 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-end',
-          gap: 'clamp(8px, 1.6vmin, 14px)',
+          gap: 'clamp(6px, 1cqw, 12px)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.8vmin, 14px)' }}>
-          <PinkButton
-            label="TALK"
-            size="sm"
-            variant="interact"
-            onPressStart={onInteract}
-          >
-            <FaHandSparkles style={{ fontSize: 'clamp(15px, 3vmin, 20px)' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(6px, 1.1cqw, 13px)' }}>
+          <PinkButton label="TALK" size="sm" variant="interact" onPressStart={onInteract}>
+            <FaHandSparkles style={{ fontSize: 'clamp(11px, 1.7cqw, 19px)' }} />
           </PinkButton>
-          <PinkButton
-            label="MAGIC"
-            size="md"
-            variant="magic"
-            onPressStart={onMagic}
-          >
-            <FaMagic style={{ fontSize: 'clamp(16px, 3.3vmin, 22px)' }} />
+          <PinkButton label="MAGIC" size="md" variant="magic" onPressStart={onMagic}>
+            <FaMagic style={{ fontSize: 'clamp(12px, 1.9cqw, 21px)' }} />
           </PinkButton>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'clamp(10px, 2.2vmin, 18px)' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'clamp(8px, 1.4cqw, 16px)' }}>
           {hasSword && (
-            <PinkButton
-              label="SWORD"
-              size="md"
-              variant="sword"
-              onPressStart={onSword}
-            >
-              <GiBroadsword style={{ fontSize: 'clamp(20px, 4vmin, 28px)' }} />
+            <PinkButton label="SWORD" size="md" variant="sword" onPressStart={onSword}>
+              <GiBroadsword style={{ fontSize: 'clamp(14px, 2.3cqw, 27px)' }} />
             </PinkButton>
           )}
           <PinkButton
@@ -279,7 +270,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             onPressStart={onJumpStart}
             onPressEnd={onJumpEnd}
           >
-            <FaArrowUp style={{ fontSize: 'clamp(20px, 4.2vmin, 28px)' }} />
+            <FaArrowUp style={{ fontSize: 'clamp(14px, 2.4cqw, 27px)' }} />
           </PinkButton>
         </div>
       </div>

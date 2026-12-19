@@ -84,80 +84,80 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ lines, playerName, onC
   const speakerLabel = current.speaker === 'Player' ? playerName || 'You' : current.speaker;
 
   return (
-    <div
-      onClick={advance}
-      style={{
-        position: 'absolute',
-        left: '50%',
-        bottom: '16px',
-        transform: 'translateX(-50%)',
-        width: 'min(820px, 88%)',
-        backgroundColor: '#fff5dc',
-        border: '4px solid #523846',
-        boxShadow: '6px 6px 0px rgba(42, 24, 40, 0.55)',
-        padding: '10px 20px 8px',
-        cursor: 'pointer',
-        zIndex: 30,
-      }}
-    >
       <div
+        onClick={advance}
         style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '2px',
+          position: 'absolute',
+          left: '50%',
+          bottom: 'clamp(8px, 1.4cqw, 16px)',
+          transform: 'translateX(-50%)',
+          width: 'min(820px, 88%)',
+          backgroundColor: '#fff5dc',
+          border: 'clamp(2px, 0.35cqw, 4px) solid #523846',
+          boxShadow: '4px 4px 0px rgba(42, 24, 40, 0.55)',
+          padding: 'clamp(6px, 0.9cqw, 10px) clamp(10px, 1.8cqw, 20px) clamp(5px, 0.7cqw, 8px)',
+          cursor: 'pointer',
+          zIndex: 30,
         }}
       >
-        <span
-          className="font-pixel"
+        <div
           style={{
-            fontSize: '12px',
-            color: speakerColor,
-            letterSpacing: '0.5px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '2px',
           }}
         >
-          {speakerLabel}
-        </span>
-        {current.partLabel && (
           <span
             className="font-pixel"
             style={{
-              fontSize: '9px',
-              color: '#7e5f6e',
-              backgroundColor: '#f3e3be',
-              padding: '2px 8px',
-              border: '2px solid #cbb38b',
+              fontSize: 'clamp(8px, 1.07cqw, 12px)',
+              color: speakerColor,
+              letterSpacing: '0.5px',
             }}
           >
-            {current.partLabel}
+            {speakerLabel}
           </span>
-        )}
-      </div>
+          {current.partLabel && (
+            <span
+              className="font-pixel"
+              style={{
+                fontSize: 'clamp(6px, 0.8cqw, 9px)',
+                color: '#7e5f6e',
+                backgroundColor: '#f3e3be',
+                padding: 'clamp(1px, 0.18cqw, 2px) clamp(4px, 0.7cqw, 8px)',
+                border: 'clamp(1px, 0.18cqw, 2px) solid #cbb38b',
+              }}
+            >
+              {current.partLabel}
+            </span>
+          )}
+        </div>
 
-      <p
-        className="font-retro"
-        style={{
-          margin: 0,
-          fontSize: '25px',
-          lineHeight: 1.15,
-          color: '#3c2a36',
-          minHeight: '32px',
-        }}
-      >
-        {fullText.slice(0, charCount)}
-      </p>
+        <p
+          className="font-retro"
+          style={{
+            margin: 0,
+            fontSize: 'clamp(13px, 2.23cqw, 25px)',
+            lineHeight: 1.15,
+            color: '#3c2a36',
+            minHeight: 'clamp(18px, 2.85cqw, 32px)',
+          }}
+        >
+          {fullText.slice(0, charCount)}
+        </p>
 
-      <div
-        className="font-pixel animate-pulse-soft"
-        style={{
-          textAlign: 'right',
-          fontSize: '8px',
-          color: '#8f6b7a',
-          marginTop: '4px',
-        }}
-      >
-        {isDoneTyping ? 'CLICK OR PRESS SPACE TO CONTINUE ▼' : 'CLICK TO SKIP ▶'}
+        <div
+          className="font-pixel animate-pulse-soft"
+          style={{
+            textAlign: 'right',
+            fontSize: 'clamp(6px, 0.72cqw, 8px)',
+            color: '#8f6b7a',
+            marginTop: 'clamp(2px, 0.35cqw, 4px)',
+          }}
+        >
+          {isDoneTyping ? 'TAP / SPACE TO CONTINUE ▼' : 'TAP TO SKIP ▶'}
+        </div>
       </div>
-    </div>
   );
 };
