@@ -957,12 +957,18 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       s.time += dt;
 
       // Update moving platforms
-      for (const p of [...s.meadowPlatforms, ...s.cherryPlatforms]) {
-        if (p.moveRangeX && p.baseX !== undefined && p.moveSpeed) {
-          p.x = p.baseX + Math.sin(s.time * p.moveSpeed) * p.moveRangeX;
+      const platDeltas = new Map<Platform, { dx: number; dy: number }>();
+      for (const plat of [...s.meadowPlatforms, ...s.cherryPlatforms]) {
+        const prevX = plat.x;
+        const prevY = plat.y;
+        if (plat.moveRangeX && plat.baseX !== undefined && plat.moveSpeed) {
+          plat.x = plat.baseX + Math.sin(s.time * plat.moveSpeed) * plat.moveRangeX;
         }
-        if (p.moveRangeY && p.baseY !== undefined && p.moveSpeed) {
-          p.y = p.baseY + Math.sin(s.time * p.moveSpeed) * p.moveRangeY;
+        if (plat.moveRangeY && plat.baseY !== undefined && plat.moveSpeed) {
+          plat.y = plat.baseY + Math.sin(s.time * plat.moveSpeed) * plat.moveRangeY;
+        }
+        if (plat.x !== prevX || plat.y !== prevY) {
+          platDeltas.set(plat, { dx: plat.x - prevX, dy: plat.y - prevY });
         }
       }
 
@@ -1219,12 +1225,17 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         if (p.vy >= 0) {
           for (const plat of activePlatforms) {
             if (plat.minChapter && s.chapter < plat.minChapter) continue;
+            const delta = platDeltas.get(plat);
+            const downPad = delta && delta.dy > 0 ? delta.dy + 2 : 0;
             if (
               p.x + p.w > plat.x + 4 &&
               p.x < plat.x + plat.w - 4 &&
               prevBottom <= plat.y + 8 &&
-              p.y + p.h >= plat.y
+              p.y + p.h >= plat.y - downPad
             ) {
+              if (delta) {
+                p.x = Math.max(12, Math.min(maxW - 12 - p.w, p.x + delta.dx));
+              }
               p.y = plat.y - p.h;
               p.vy = 0;
               p.onGround = true;
