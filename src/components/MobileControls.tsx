@@ -322,7 +322,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                   transform: 'translate(-50%, -50%)',
                 }
               : {
-                  left: 'max(10cqw, env(safe-area-inset-left))',
+                  left: 'max(5cqw, env(safe-area-inset-left))',
                   bottom: 'max(clamp(12px, 2.2cqw, 26px), env(safe-area-inset-bottom))',
                 }),
             width: 'clamp(92px, 14.5cqw, 160px)',
@@ -375,7 +375,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
       <div
         style={{
           position: 'absolute',
-          right: 'max(10cqw, env(safe-area-inset-right))',
+          right: 'max(5cqw, env(safe-area-inset-right))',
           bottom: 'max(clamp(12px, 2.2cqw, 26px), env(safe-area-inset-bottom))',
           pointerEvents: 'auto',
           display: 'flex',
