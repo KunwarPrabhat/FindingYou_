@@ -154,6 +154,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const rootContainerRef = useRef<HTMLDivElement | null>(null);
+  const isTouchRef = useRef(isTouchDevice);
+  isTouchRef.current = isTouchDevice;
 
   const stateRef = useRef({
     phase: 'title' as GamePhase,
@@ -1669,10 +1671,38 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         if (pt.life >= pt.maxLife || pt.y > CANVAS_H + 20) s.particles.splice(i, 1);
       }
 
+      const effectiveZoom = s.cameraZoom * (isTouchRef.current && s.targetZoom <= 1.05 ? 1.25 : 1);
+
       // Camera Follow
       if (s.cameraFocusOverride) {
         s.cameraX += (s.cameraFocusOverride.x - s.cameraX) * Math.min(1, dt * 4);
         s.cameraY += (s.cameraFocusOverride.y - s.cameraY) * Math.min(1, dt * 4);
+      } else if (effectiveZoom > 1.01) {
+        const worldW =
+          s.scene === 'cherry'
+            ? CHERRY_WIDTH
+            : s.scene === 'forgotten'
+              ? FORGOTTEN_WIDTH
+              : s.scene === 'boss'
+                ? BOSS_ARENA_WIDTH
+                : MEADOW_WIDTH;
+        const halfWPad = (CANVAS_W / 2) * (1 - 1 / effectiveZoom);
+        const minCamX = -halfWPad;
+        const maxCamX = worldW - CANVAS_W + halfWPad;
+        const focusX =
+          s.targetZoom > 1.1
+            ? (s.player.x + s.nickkyy.x) / 2 - CANVAS_W / 2 + 20
+            : s.player.x + s.player.w / 2 - CANVAS_W / 2;
+        const clampedX = Math.max(minCamX, Math.min(maxCamX, focusX));
+        s.cameraX += (clampedX - s.cameraX) * Math.min(1, dt * 6);
+
+        const halfHPad = (CANVAS_H / 2) * (1 - 1 / effectiveZoom);
+        const minCamY = -halfHPad;
+        const maxCamY = halfHPad;
+        const rawTargetCamY =
+          s.targetZoom > 1.1 ? 68 : s.player.y + s.player.h / 2 - CANVAS_H * 0.58;
+        const clampedY = Math.max(minCamY, Math.min(maxCamY, rawTargetCamY));
+        s.cameraY += (clampedY - s.cameraY) * Math.min(1, dt * (s.targetZoom > 1.1 ? 1.4 : 5));
       } else if (s.scene === 'meadow' || s.scene === 'cherry') {
         const worldW = s.scene === 'cherry' ? CHERRY_WIDTH : MEADOW_WIDTH;
         const focusX =
@@ -1755,7 +1785,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           chapter: s.chapter,
           cameraX: s.cameraX,
           cameraY: s.cameraY,
-          cameraZoom: s.cameraZoom,
+          cameraZoom: effectiveZoom,
           shakeX,
           shakeY,
           sunsetProgress: s.sunsetProgress,
