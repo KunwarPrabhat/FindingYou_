@@ -56,6 +56,7 @@ import {
 } from '../types/game';
 import { DialogueBox } from './DialogueBox';
 import { HudOverlay } from './HudOverlay';
+import { MobileControls } from './MobileControls';
 
 interface GameCanvasProps {
   playerName: string;
@@ -144,6 +145,15 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const [muted, setMuted] = useState(false);
   const [hudVisible, setHudVisible] = useState(true);
   const [fadeOpacity, setFadeOpacity] = useState(0);
+  const [isTouchDevice, setIsTouchDevice] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.matchMedia('(pointer: coarse)').matches ||
+      ('ontouchstart' in window && window.innerWidth <= 1024)
+    );
+  });
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const rootContainerRef = useRef<HTMLDivElement | null>(null);
 
   const stateRef = useRef({
     phase: 'title' as GamePhase,
@@ -1805,6 +1815,72 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     soundEngine.setMuted(next);
   };
 
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: coarse)');
+    const updateTouch = () => {
+      setIsTouchDevice(mq.matches || ('ontouchstart' in window && window.innerWidth <= 1024));
+    };
+    updateTouch();
+    mq.addEventListener?.('change', updateTouch);
+    window.addEventListener('resize', updateTouch);
+    return () => {
+      mq.removeEventListener?.('change', updateTouch);
+      window.removeEventListener('resize', updateTouch);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      setIsFullscreen(Boolean(doc.fullscreenElement || doc.webkitFullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      document.removeEventListener('webkitfullscreenchange', onFsChange);
+    };
+  }, []);
+
+  const handleToggleFullscreen = useCallback(async () => {
+    soundEngine.unlock();
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const el = (rootContainerRef.current || document.documentElement) as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+
+    try {
+      if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+        if (doc.exitFullscreen) await doc.exitFullscreen();
+        else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+        setIsFullscreen(false);
+      } else {
+        if (el.requestFullscreen) {
+          await el.requestFullscreen();
+          try {
+            await (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> })?.lock?.('landscape');
+          } catch {
+            // Orientation lock is optional and not supported on all browsers
+          }
+          setIsFullscreen(true);
+        } else if (el.webkitRequestFullscreen) {
+          await el.webkitRequestFullscreen();
+          setIsFullscreen(true);
+        } else {
+          // iOS Safari fallback: minimize address bar and toggle immersive state
+          window.scrollTo(0, 1);
+          setIsFullscreen((prev) => !prev);
+        }
+      }
+    } catch {
+      window.scrollTo(0, 1);
+      setIsFullscreen((prev) => !prev);
+    }
+  }, []);
+
   const handleDialogueComplete = () => {
     const cb = stateRef.current.dialogueCallback;
     stateRef.current.dialogueCallback = null;
@@ -1832,21 +1908,24 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
   return (
     <div
+      ref={rootContainerRef}
       style={{
         position: 'relative',
         width: '100vw',
-        height: '100vh',
+        height: '100dvh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#241926',
+        overflow: 'hidden',
+        touchAction: 'none',
       }}
     >
       <div
         style={{
           position: 'relative',
-          width: 'min(100vw, calc(100vh * 16 / 9))',
-          height: 'min(100vh, calc(100vw * 9 / 16))',
+          width: 'min(100vw, calc(100dvh * 16 / 9))',
+          height: 'min(100dvh, calc(100vw * 9 / 16))',
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.65)',
           overflow: 'hidden',
         }}
@@ -1856,7 +1935,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           width={Math.round(CANVAS_W * 1.5)}
           height={Math.round(CANVAS_H * 1.5)}
           onMouseDown={(e) => {
-            if (e.button === 0) swingSword();
+            if (!isTouchDevice && e.button === 0) swingSword();
           }}
           style={{ width: '100%', height: '100%', display: 'block' }}
         />
@@ -1878,6 +1957,46 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             activeCrystals={activeCrystalsHud}
             muted={muted}
             onToggleMute={handleToggleMute}
+            isTouchDevice={isTouchDevice}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={handleToggleFullscreen}
+          />
+        )}
+
+        {isTouchDevice && phase === 'playing' && dialogueLines.length === 0 && (
+          <MobileControls
+            hasSword={hasSword || hasDiamondSword}
+            onMoveLeftStart={() => {
+              keysRef.current['ArrowLeft'] = true;
+              lastHorizontalRef.current = 'left';
+            }}
+            onMoveLeftEnd={() => {
+              keysRef.current['ArrowLeft'] = false;
+              const rightHeld = keysRef.current['ArrowRight'] || keysRef.current['KeyD'];
+              lastHorizontalRef.current = rightHeld ? 'right' : null;
+            }}
+            onMoveRightStart={() => {
+              keysRef.current['ArrowRight'] = true;
+              lastHorizontalRef.current = 'right';
+            }}
+            onMoveRightEnd={() => {
+              keysRef.current['ArrowRight'] = false;
+              const leftHeld = keysRef.current['ArrowLeft'] || keysRef.current['KeyA'];
+              lastHorizontalRef.current = leftHeld ? 'left' : null;
+            }}
+            onSprintChange={(sprinting) => {
+              keysRef.current['ShiftLeft'] = sprinting;
+            }}
+            onJumpStart={() => {
+              stateRef.current.player.jumpBufferTimer = 0.13;
+            }}
+            onJumpEnd={() => {
+              const p = stateRef.current.player;
+              if (p.vy < -180) p.vy *= 0.52;
+            }}
+            onInteract={handleInteract}
+            onSword={swingSword}
+            onMagic={castMagic}
           />
         )}
 

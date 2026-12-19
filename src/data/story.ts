@@ -279,7 +279,7 @@ export const PROPOSAL_DIALOGUE: DialogueLine[] = [
   },
   {
     speaker: 'Nickkyy',
-    text: 'Will You be my girlfriend ?',
+    text: 'meow meow meow meow meow',
     emote: 'heart',
   },
 ];

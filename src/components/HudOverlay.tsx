@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaHeart, FaRegHeart, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
+import { FaCompress, FaExpand, FaHeart, FaRegHeart, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
 import { GiBroadsword, GiKey, GiStrawberry } from 'react-icons/gi';
 import { BossState, ChapterId, SceneType } from '../types/game';
 import { CHAPTERS } from '../data/story';
@@ -20,6 +20,9 @@ interface HudOverlayProps {
   activeCrystals: number;
   muted: boolean;
   onToggleMute: () => void;
+  isTouchDevice?: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 export const HudOverlay: React.FC<HudOverlayProps> = ({
@@ -38,6 +41,9 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   activeCrystals,
   muted,
   onToggleMute,
+  isTouchDevice = false,
+  isFullscreen = false,
+  onToggleFullscreen,
 }) => {
   const meta = CHAPTERS[chapter];
 
@@ -182,25 +188,48 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           </div>
         </div>
 
-        <button
-          onClick={onToggleMute}
-          title={muted ? 'Unmute Music & SFX' : 'Mute Music & SFX'}
-          style={{
-            pointerEvents: 'auto',
-            backgroundColor: '#fff5dc',
-            border: '3px solid #6b4c5e',
-            borderRadius: '10px',
-            boxShadow: '4px 4px 0px rgba(42, 24, 40, 0.45)',
-            padding: '10px',
-            cursor: 'pointer',
-            color: '#523846',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          {muted ? <FaVolumeMute size={20} /> : <FaVolumeUp size={20} />}
-        </button>
+          <button
+            onClick={onToggleMute}
+            title={muted ? 'Unmute Music & SFX' : 'Mute Music & SFX'}
+            style={{
+              pointerEvents: 'auto',
+              backgroundColor: '#fff5dc',
+              border: '3px solid #6b4c5e',
+              borderRadius: '10px',
+              boxShadow: '4px 4px 0px rgba(42, 24, 40, 0.45)',
+              padding: '10px',
+              cursor: 'pointer',
+              color: '#523846',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {muted ? <FaVolumeMute size={20} /> : <FaVolumeUp size={20} />}
+          </button>
+
+          {isTouchDevice && onToggleFullscreen && (
+            <button
+              onClick={onToggleFullscreen}
+              title={isFullscreen ? 'Exit Full Screen' : 'Full Screen'}
+              style={{
+                pointerEvents: 'auto',
+                background: 'linear-gradient(145deg, #ffd6e8, #ff96c2)',
+                border: '3px solid #d64d84',
+                borderRadius: '10px',
+                boxShadow: '4px 4px 0px rgba(140, 34, 82, 0.35)',
+                padding: '10px',
+                cursor: 'pointer',
+                color: '#7a1945',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'transform 130ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+              }}
+            >
+              {isFullscreen ? <FaCompress size={20} /> : <FaExpand size={20} />}
+            </button>
+          )}
       </div>
 
       {/* Clean Boss Name + Health Bar at Top-Middle (no outer box, no extra text) */}
@@ -254,23 +283,25 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         </div>
       )}
 
-      {/* Crisp Controls Hint */}
-      <div
-        className="font-cartoon"
-        style={{
-          position: 'absolute',
-          bottom: '10px',
-          left: '16px',
-          fontSize: '15px',
-          fontWeight: 600,
-          color: 'rgba(255, 248, 242, 0.95)',
-          textShadow: '0 2px 4px rgba(24, 12, 28, 0.9)',
-        }}
-      >
-        {hasSword
-          ? 'A/D Move • Shift Sprint • Space (x2) Double Jump • E Interact • Click: Sword • F: Magic'
-          : 'A/D Move • Shift Sprint • Space (x2) Double Jump • E Interact • F: Magic'}
-      </div>
+      {/* Crisp Controls Hint (PC only) */}
+      {!isTouchDevice && (
+        <div
+          className="font-cartoon"
+          style={{
+            position: 'absolute',
+            bottom: '10px',
+            left: '16px',
+            fontSize: '15px',
+            fontWeight: 600,
+            color: 'rgba(255, 248, 242, 0.95)',
+            textShadow: '0 2px 4px rgba(24, 12, 28, 0.9)',
+          }}
+        >
+          {hasSword
+            ? 'A/D Move • Shift Sprint • Space (x2) Double Jump • E Interact • Click: Sword • F: Magic'
+            : 'A/D Move • Shift Sprint • Space (x2) Double Jump • E Interact • F: Magic'}
+        </div>
+      )}
     </div>
   );
 };
