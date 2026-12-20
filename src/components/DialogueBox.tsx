@@ -89,13 +89,13 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ lines, playerName, onC
         style={{
           position: 'absolute',
           left: '50%',
-          bottom: 'clamp(8px, 1.4cqw, 16px)',
+          bottom: 'clamp(8px, calc(1.4 * var(--u)), 16px)',
           transform: 'translateX(-50%)',
           width: 'min(820px, 88%)',
           backgroundColor: '#fff5dc',
-          border: 'clamp(2px, 0.35cqw, 4px) solid #523846',
+          border: 'clamp(2px, calc(0.35 * var(--u)), 4px) solid #523846',
           boxShadow: '4px 4px 0px rgba(42, 24, 40, 0.55)',
-          padding: 'clamp(6px, 0.9cqw, 10px) clamp(10px, 1.8cqw, 20px) clamp(5px, 0.7cqw, 8px)',
+          padding: 'clamp(6px, calc(0.9 * var(--u)), 10px) clamp(10px, calc(1.8 * var(--u)), 20px) clamp(5px, calc(0.7 * var(--u)), 8px)',
           cursor: 'pointer',
           zIndex: 30,
         }}
@@ -111,7 +111,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ lines, playerName, onC
           <span
             className="font-pixel"
             style={{
-              fontSize: 'clamp(8px, 1.07cqw, 12px)',
+              fontSize: 'clamp(8px, calc(1.07 * var(--u)), 12px)',
               color: speakerColor,
               letterSpacing: '0.5px',
             }}
@@ -122,11 +122,11 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ lines, playerName, onC
             <span
               className="font-pixel"
               style={{
-                fontSize: 'clamp(6px, 0.8cqw, 9px)',
+                fontSize: 'clamp(6px, calc(0.8 * var(--u)), 9px)',
                 color: '#7e5f6e',
                 backgroundColor: '#f3e3be',
-                padding: 'clamp(1px, 0.18cqw, 2px) clamp(4px, 0.7cqw, 8px)',
-                border: 'clamp(1px, 0.18cqw, 2px) solid #cbb38b',
+                padding: 'clamp(1px, calc(0.18 * var(--u)), 2px) clamp(4px, calc(0.7 * var(--u)), 8px)',
+                border: 'clamp(1px, calc(0.18 * var(--u)), 2px) solid #cbb38b',
               }}
             >
               {current.partLabel}
@@ -138,10 +138,10 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ lines, playerName, onC
           className="font-retro"
           style={{
             margin: 0,
-            fontSize: 'clamp(13px, 2.23cqw, 25px)',
+            fontSize: 'clamp(13px, calc(2.23 * var(--u)), 25px)',
             lineHeight: 1.15,
             color: '#3c2a36',
-            minHeight: 'clamp(18px, 2.85cqw, 32px)',
+            minHeight: 'clamp(18px, calc(2.85 * var(--u)), 32px)',
           }}
         >
           {fullText.slice(0, charCount)}
@@ -151,9 +151,9 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({ lines, playerName, onC
           className="font-pixel animate-pulse-soft"
           style={{
             textAlign: 'right',
-            fontSize: 'clamp(6px, 0.72cqw, 8px)',
+            fontSize: 'clamp(6px, calc(0.72 * var(--u)), 8px)',
             color: '#8f6b7a',
-            marginTop: 'clamp(2px, 0.35cqw, 4px)',
+            marginTop: 'clamp(2px, calc(0.35 * var(--u)), 4px)',
           }}
         >
           {isDoneTyping ? 'TAP / SPACE TO CONTINUE ▼' : 'TAP TO SKIP ▶'}

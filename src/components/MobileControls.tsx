@@ -37,10 +37,10 @@ const PinkButton: React.FC<PinkButtonProps> = ({
 
   const dim =
     size === 'lg'
-      ? 'clamp(64px, 10.5cqw, 118px)'
+      ? 'clamp(64px, calc(10.5 * var(--u)), 118px)'
       : size === 'sm'
-        ? 'clamp(46px, 7.2cqw, 82px)'
-        : 'clamp(54px, 8.8cqw, 98px)';
+        ? 'clamp(46px, calc(7.2 * var(--u)), 82px)'
+        : 'clamp(54px, calc(8.8 * var(--u)), 98px)';
 
   const gradients: Record<NonNullable<PinkButtonProps['variant']>, string> = {
     jump: pressed
@@ -97,8 +97,8 @@ const PinkButton: React.FC<PinkButtonProps> = ({
         backdropFilter: 'blur(2px)',
         WebkitBackdropFilter: 'blur(2px)',
         border: pressed
-          ? 'clamp(2px, 0.28cqw, 3px) solid rgba(255, 255, 255, 0.88)'
-          : 'clamp(1.5px, 0.22cqw, 2.5px) solid rgba(255, 255, 255, 0.48)',
+          ? 'clamp(2px, calc(0.28 * var(--u)), 3px) solid rgba(255, 255, 255, 0.88)'
+          : 'clamp(1.5px, calc(0.22 * var(--u)), 2.5px) solid rgba(255, 255, 255, 0.48)',
         boxShadow: pressed
           ? '0 0 20px rgba(255, 105, 168, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.4)'
           : '0 4px 12px rgba(173, 44, 102, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.25)',
@@ -108,7 +108,7 @@ const PinkButton: React.FC<PinkButtonProps> = ({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 'clamp(1px, 0.2cqw, 3px)',
+        gap: 'clamp(1px, calc(0.2 * var(--u)), 3px)',
         padding: 0,
         cursor: 'pointer',
         touchAction: 'none',
@@ -124,7 +124,7 @@ const PinkButton: React.FC<PinkButtonProps> = ({
       {children}
       <span
         style={{
-          fontSize: size === 'sm' ? 'clamp(9px, 1.2cqw, 14px)' : 'clamp(9px, 1.25cqw, 15px)',
+          fontSize: size === 'sm' ? 'clamp(9px, calc(1.2 * var(--u)), 14px)' : 'clamp(9px, calc(1.25 * var(--u)), 15px)',
           fontWeight: 700,
           letterSpacing: '0.3px',
           lineHeight: 1,
@@ -322,11 +322,11 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                   transform: 'translate(-50%, -50%)',
                 }
               : {
-                  left: 'max(5cqw, env(safe-area-inset-left))',
-                  bottom: 'max(clamp(12px, 2.2cqw, 26px), env(safe-area-inset-bottom))',
+                  left: 'max(calc(5 * var(--u)), env(safe-area-inset-left))',
+                  bottom: 'max(clamp(12px, calc(2.2 * var(--u)), 26px), env(safe-area-inset-bottom))',
                 }),
-            width: 'clamp(92px, 14.5cqw, 160px)',
-            height: 'clamp(92px, 14.5cqw, 160px)',
+            width: 'clamp(92px, calc(14.5 * var(--u)), 160px)',
+            height: 'clamp(92px, calc(14.5 * var(--u)), 160px)',
             borderRadius: '50%',
             background: sprinting
               ? 'radial-gradient(circle, rgba(255, 190, 220, 0.24), rgba(255, 92, 154, 0.28))'
@@ -334,8 +334,8 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             backdropFilter: 'blur(2px)',
             WebkitBackdropFilter: 'blur(2px)',
             border: sprinting
-              ? 'clamp(2px, 0.28cqw, 3px) solid rgba(255, 240, 248, 0.78)'
-              : 'clamp(1.5px, 0.22cqw, 2.5px) solid rgba(255, 255, 255, 0.42)',
+              ? 'clamp(2px, calc(0.28 * var(--u)), 3px) solid rgba(255, 240, 248, 0.78)'
+              : 'clamp(1.5px, calc(0.22 * var(--u)), 2.5px) solid rgba(255, 255, 255, 0.42)',
             boxShadow: sprinting
               ? '0 0 20px rgba(255, 92, 154, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.25)'
               : '0 4px 14px rgba(173, 44, 102, 0.14), inset 0 0 10px rgba(255, 255, 255, 0.2)',
@@ -351,13 +351,13 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
           {/* 360° Translucent Joystick Knob */}
           <div
             style={{
-              width: 'clamp(38px, 6cqw, 68px)',
-              height: 'clamp(38px, 6cqw, 68px)',
+              width: 'clamp(38px, calc(6 * var(--u)), 68px)',
+              height: 'clamp(38px, calc(6 * var(--u)), 68px)',
               borderRadius: '50%',
               background: sprinting
                 ? 'linear-gradient(145deg, rgba(255, 120, 175, 0.65), rgba(232, 48, 118, 0.6))'
                 : 'linear-gradient(145deg, rgba(255, 230, 242, 0.44), rgba(255, 148, 194, 0.38))',
-              border: 'clamp(1.5px, 0.22cqw, 2.5px) solid rgba(255, 255, 255, 0.72)',
+              border: 'clamp(1.5px, calc(0.22 * var(--u)), 2.5px) solid rgba(255, 255, 255, 0.72)',
               boxShadow: sprinting
                 ? '0 0 16px rgba(255, 82, 148, 0.65), inset 0 2px 5px rgba(255, 255, 255, 0.45)'
                 : '0 4px 10px rgba(173, 44, 102, 0.22), inset 0 2px 5px rgba(255, 255, 255, 0.4)',
@@ -375,13 +375,13 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
       <div
         style={{
           position: 'absolute',
-          right: 'max(5cqw, env(safe-area-inset-right))',
-          bottom: 'max(clamp(12px, 2.2cqw, 26px), env(safe-area-inset-bottom))',
+          right: 'max(calc(5 * var(--u)), env(safe-area-inset-right))',
+          bottom: 'max(clamp(12px, calc(2.2 * var(--u)), 26px), env(safe-area-inset-bottom))',
           pointerEvents: 'auto',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-end',
-          gap: 'clamp(12px, 2cqw, 24px)',
+          gap: 'clamp(12px, calc(2 * var(--u)), 24px)',
         }}
       >
         {/* Top Row: E (left) + MAGIC (directly above JUMP) */}
@@ -390,14 +390,14 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'flex-end',
-            gap: 'clamp(12px, 2cqw, 24px)',
+            gap: 'clamp(12px, calc(2 * var(--u)), 24px)',
           }}
         >
           <PinkButton label="E" size="sm" variant="interact" onPressStart={onInteract}>
-            <FaHandSparkles style={{ fontSize: 'clamp(15px, 2.4cqw, 27px)' }} />
+            <FaHandSparkles style={{ fontSize: 'clamp(15px, calc(2.4 * var(--u)), 27px)' }} />
           </PinkButton>
           <PinkButton label="MAGIC" size="md" variant="magic" onPressStart={onMagic}>
-            <FaMagic style={{ fontSize: 'clamp(17px, 2.8cqw, 32px)' }} />
+            <FaMagic style={{ fontSize: 'clamp(17px, calc(2.8 * var(--u)), 32px)' }} />
           </PinkButton>
         </div>
 
@@ -407,12 +407,12 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'flex-end',
-            gap: 'clamp(12px, 2cqw, 24px)',
+            gap: 'clamp(12px, calc(2 * var(--u)), 24px)',
           }}
         >
           {hasSword && (
             <PinkButton label="SWORD" size="md" variant="sword" onPressStart={onSword}>
-              <GiBroadsword style={{ fontSize: 'clamp(18px, 3cqw, 34px)' }} />
+              <GiBroadsword style={{ fontSize: 'clamp(18px, calc(3 * var(--u)), 34px)' }} />
             </PinkButton>
           )}
           <PinkButton
@@ -422,7 +422,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             onPressStart={onJumpStart}
             onPressEnd={onJumpEnd}
           >
-            <FaArrowUp style={{ fontSize: 'clamp(22px, 3.6cqw, 40px)' }} />
+            <FaArrowUp style={{ fontSize: 'clamp(22px, calc(3.6 * var(--u)), 40px)' }} />
           </PinkButton>
         </div>
       </div>

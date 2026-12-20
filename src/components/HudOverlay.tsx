@@ -61,34 +61,34 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       <div
         style={{
           position: 'absolute',
-          top: 'clamp(6px, 1.4cqw, 16px)',
-          left: 'clamp(6px, 1.4cqw, 16px)',
+          top: 'clamp(6px, calc(1.4 * var(--u)), 16px)',
+          left: 'clamp(6px, calc(1.4 * var(--u)), 16px)',
           display: 'flex',
           alignItems: 'center',
-          gap: 'clamp(6px, 1.3cqw, 16px)',
+          gap: 'clamp(6px, calc(1.3 * var(--u)), 16px)',
           backgroundColor: 'rgba(64, 46, 70, 0.9)',
-          border: 'clamp(1.5px, 0.27cqw, 3px) solid #96c49b',
-          borderRadius: 'clamp(6px, 0.9cqw, 10px)',
-          padding: 'clamp(4px, 0.85cqw, 10px) clamp(8px, 1.5cqw, 18px)',
+          border: 'clamp(1.5px, calc(0.27 * var(--u)), 3px) solid #96c49b',
+          borderRadius: 'clamp(6px, calc(0.9 * var(--u)), 10px)',
+          padding: 'clamp(4px, calc(0.85 * var(--u)), 10px) clamp(8px, calc(1.5 * var(--u)), 18px)',
           boxShadow: '3px 3px 0px rgba(32, 20, 36, 0.45)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(4px, 0.7cqw, 8px)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(4px, calc(0.7 * var(--u)), 8px)' }}>
           {chapter === 4 ? (
             <GiKey
-              style={{ width: 'clamp(13px, 2.1cqw, 24px)', height: 'clamp(13px, 2.1cqw, 24px)' }}
+              style={{ width: 'clamp(13px, calc(2.1 * var(--u)), 24px)', height: 'clamp(13px, calc(2.1 * var(--u)), 24px)' }}
               color={hasGoldenKey ? '#ffd644' : '#c9b8d9'}
             />
           ) : (
             <GiStrawberry
-              style={{ width: 'clamp(13px, 2.1cqw, 24px)', height: 'clamp(13px, 2.1cqw, 24px)' }}
+              style={{ width: 'clamp(13px, calc(2.1 * var(--u)), 24px)', height: 'clamp(13px, calc(2.1 * var(--u)), 24px)' }}
               color={chapter >= 6 ? '#ffd644' : '#ff5c8a'}
             />
           )}
           <span
             className="font-cartoon"
             style={{
-              fontSize: 'clamp(11px, 1.78cqw, 20px)',
+              fontSize: 'clamp(11px, calc(1.78 * var(--u)), 20px)',
               fontWeight: 700,
               whiteSpace: 'nowrap',
               color:
@@ -110,7 +110,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         </div>
 
         {/* 6 Hearts with smooth fractional fill (25%, 50%, 75%, 100%) */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(2px, 0.5cqw, 6px)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(2px, calc(0.5 * var(--u)), 6px)' }}>
           {Array.from({ length: maxHearts }).map((_, i) => {
             const fill = Math.max(0, Math.min(1, hearts - i));
             const rightClip = Math.round((1 - fill) * 100);
@@ -119,8 +119,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 key={i}
                 style={{
                   position: 'relative',
-                  width: 'clamp(11px, 1.95cqw, 22px)',
-                  height: 'clamp(11px, 1.95cqw, 22px)',
+                  width: 'clamp(11px, calc(1.95 * var(--u)), 22px)',
+                  height: 'clamp(11px, calc(1.95 * var(--u)), 22px)',
                 }}
               >
                 <FaRegHeart
@@ -151,21 +151,21 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 'clamp(2px, 0.35cqw, 4px)',
+              gap: 'clamp(2px, calc(0.35 * var(--u)), 4px)',
               backgroundColor: hasDiamondSword ? 'rgba(0, 229, 255, 0.24)' : 'rgba(130, 230, 255, 0.2)',
               border: hasDiamondSword ? '2px solid #00e5ff' : '2px solid #9be8ff',
               borderRadius: '6px',
-              padding: 'clamp(2px, 0.27cqw, 3px) clamp(4px, 0.7cqw, 8px)',
+              padding: 'clamp(2px, calc(0.27 * var(--u)), 3px) clamp(4px, calc(0.7 * var(--u)), 8px)',
             }}
           >
             <GiBroadsword
-              style={{ width: 'clamp(11px, 1.78cqw, 20px)', height: 'clamp(11px, 1.78cqw, 20px)' }}
+              style={{ width: 'clamp(11px, calc(1.78 * var(--u)), 20px)', height: 'clamp(11px, calc(1.78 * var(--u)), 20px)' }}
               color={hasDiamondSword ? '#70f8ff' : '#d4f7ff'}
             />
             {hasDiamondSword && (
               <span
                 className="font-cartoon"
-                style={{ fontSize: 'clamp(8px, 1.07cqw, 12px)', color: '#70f8ff', fontWeight: 700 }}
+                style={{ fontSize: 'clamp(8px, calc(1.07 * var(--u)), 12px)', color: '#70f8ff', fontWeight: 700 }}
               >
                 +25%
               </span>
@@ -178,28 +178,28 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       <div
         style={{
           position: 'absolute',
-          top: 'clamp(6px, 1.4cqw, 16px)',
-          right: 'clamp(6px, 1.4cqw, 16px)',
+          top: 'clamp(6px, calc(1.4 * var(--u)), 16px)',
+          right: 'clamp(6px, calc(1.4 * var(--u)), 16px)',
           display: 'flex',
           alignItems: 'flex-start',
-          gap: 'clamp(4px, 0.85cqw, 10px)',
+          gap: 'clamp(4px, calc(0.85 * var(--u)), 10px)',
         }}
       >
         <div
           style={{
             backgroundColor: '#fff5dc',
-            border: 'clamp(1.5px, 0.27cqw, 3px) solid #6b4c5e',
-            borderRadius: 'clamp(6px, 0.9cqw, 10px)',
-            padding: 'clamp(4px, 0.7cqw, 8px) clamp(8px, 1.4cqw, 16px)',
+            border: 'clamp(1.5px, calc(0.27 * var(--u)), 3px) solid #6b4c5e',
+            borderRadius: 'clamp(6px, calc(0.9 * var(--u)), 10px)',
+            padding: 'clamp(4px, calc(0.7 * var(--u)), 8px) clamp(8px, calc(1.4 * var(--u)), 16px)',
             boxShadow: '3px 3px 0px rgba(42, 24, 40, 0.45)',
             textAlign: 'right',
-            maxWidth: 'clamp(130px, 31cqw, 350px)',
+            maxWidth: 'clamp(130px, calc(31 * var(--u)), 350px)',
           }}
         >
           <div
             className="font-cartoon"
             style={{
-              fontSize: 'clamp(7px, 1.05cqw, 12px)',
+              fontSize: 'clamp(7px, calc(1.05 * var(--u)), 12px)',
               fontWeight: 700,
               color: '#a86b82',
               letterSpacing: '0.5px',
@@ -210,7 +210,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           <div
             className="font-cartoon"
             style={{
-              fontSize: 'clamp(9px, 1.5cqw, 17px)',
+              fontSize: 'clamp(9px, calc(1.5 * var(--u)), 17px)',
               fontWeight: 600,
               color: '#3c2a36',
               lineHeight: 1.18,
@@ -226,10 +226,10 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           style={{
             pointerEvents: 'auto',
             backgroundColor: '#fff5dc',
-            border: 'clamp(1.5px, 0.27cqw, 3px) solid #6b4c5e',
-            borderRadius: 'clamp(6px, 0.9cqw, 10px)',
+            border: 'clamp(1.5px, calc(0.27 * var(--u)), 3px) solid #6b4c5e',
+            borderRadius: 'clamp(6px, calc(0.9 * var(--u)), 10px)',
             boxShadow: '3px 3px 0px rgba(42, 24, 40, 0.45)',
-            padding: 'clamp(5px, 0.85cqw, 10px)',
+            padding: 'clamp(5px, calc(0.85 * var(--u)), 10px)',
             cursor: 'pointer',
             color: '#523846',
             display: 'flex',
@@ -238,9 +238,9 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           }}
         >
           {muted ? (
-            <FaVolumeMute style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+            <FaVolumeMute style={{ width: 'clamp(12px, calc(1.78 * var(--u)), 20px)', height: 'clamp(12px, calc(1.78 * var(--u)), 20px)' }} />
           ) : (
-            <FaVolumeUp style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+            <FaVolumeUp style={{ width: 'clamp(12px, calc(1.78 * var(--u)), 20px)', height: 'clamp(12px, calc(1.78 * var(--u)), 20px)' }} />
           )}
         </button>
 
@@ -251,10 +251,10 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             style={{
               pointerEvents: 'auto',
               background: 'linear-gradient(145deg, #ffd6e8, #ff96c2)',
-              border: 'clamp(1.5px, 0.27cqw, 3px) solid #d64d84',
-              borderRadius: 'clamp(6px, 0.9cqw, 10px)',
+              border: 'clamp(1.5px, calc(0.27 * var(--u)), 3px) solid #d64d84',
+              borderRadius: 'clamp(6px, calc(0.9 * var(--u)), 10px)',
               boxShadow: '3px 3px 0px rgba(140, 34, 82, 0.35)',
-              padding: 'clamp(5px, 0.85cqw, 10px)',
+              padding: 'clamp(5px, calc(0.85 * var(--u)), 10px)',
               cursor: 'pointer',
               color: '#7a1945',
               display: 'flex',
@@ -264,9 +264,9 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             }}
           >
             {isFullscreen ? (
-              <FaCompress style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+              <FaCompress style={{ width: 'clamp(12px, calc(1.78 * var(--u)), 20px)', height: 'clamp(12px, calc(1.78 * var(--u)), 20px)' }} />
             ) : (
-              <FaExpand style={{ width: 'clamp(12px, 1.78cqw, 20px)', height: 'clamp(12px, 1.78cqw, 20px)' }} />
+              <FaExpand style={{ width: 'clamp(12px, calc(1.78 * var(--u)), 20px)', height: 'clamp(12px, calc(1.78 * var(--u)), 20px)' }} />
             )}
           </button>
         )}
@@ -277,22 +277,22 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         <div
           style={{
             position: 'absolute',
-            top: 'clamp(6px, 1.4cqw, 16px)',
+            top: 'clamp(6px, calc(1.4 * var(--u)), 16px)',
             left: '50%',
             transform: 'translateX(-50%)',
-            width: 'clamp(160px, 39cqw, 440px)',
+            width: 'clamp(160px, calc(39 * var(--u)), 440px)',
             textAlign: 'center',
           }}
         >
           <div
             className="font-cartoon"
             style={{
-              fontSize: 'clamp(10px, 1.7cqw, 19px)',
+              fontSize: 'clamp(10px, calc(1.7 * var(--u)), 19px)',
               fontWeight: 700,
               color: '#ffe58f',
               letterSpacing: '0.4px',
               textShadow: '0 2px 4px rgba(18, 8, 28, 0.95)',
-              marginBottom: 'clamp(3px, 0.5cqw, 6px)',
+              marginBottom: 'clamp(3px, calc(0.5 * var(--u)), 6px)',
             }}
           >
             {boss.name}
@@ -300,9 +300,9 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           <div
             style={{
               width: '100%',
-              height: 'clamp(9px, 1.6cqw, 18px)',
+              height: 'clamp(9px, calc(1.6 * var(--u)), 18px)',
               backgroundColor: 'rgba(32, 16, 48, 0.85)',
-              border: 'clamp(1.5px, 0.27cqw, 3px) solid #ffd1e3',
+              border: 'clamp(1.5px, calc(0.27 * var(--u)), 3px) solid #ffd1e3',
               borderRadius: '10px',
               overflow: 'hidden',
               boxShadow: '0 4px 12px rgba(0, 0, 0, 0.45)',
@@ -331,7 +331,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             position: 'absolute',
             bottom: '10px',
             left: '16px',
-            fontSize: 'clamp(11px, 1.34cqw, 15px)',
+            fontSize: 'clamp(11px, calc(1.34 * var(--u)), 15px)',
             fontWeight: 600,
             color: 'rgba(255, 248, 242, 0.95)',
             textShadow: '0 2px 4px rgba(24, 12, 28, 0.9)',

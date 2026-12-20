@@ -153,6 +153,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     );
   });
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [viewportSize, setViewportSize] = useState(() => {
+    if (typeof window === 'undefined') return { w: 1120, h: 630 };
+    const vv = window.visualViewport;
+    return {
+      w: Math.round(vv?.width ?? window.innerWidth),
+      h: Math.round(vv?.height ?? window.innerHeight),
+    };
+  });
   const rootContainerRef = useRef<HTMLDivElement | null>(null);
   const isTouchRef = useRef(isTouchDevice);
   isTouchRef.current = isTouchDevice;
@@ -1892,6 +1900,25 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   }, []);
 
   useEffect(() => {
+    const updateViewport = () => {
+      const vv = window.visualViewport;
+      setViewportSize({
+        w: Math.round(vv?.width ?? window.innerWidth),
+        h: Math.round(vv?.height ?? window.innerHeight),
+      });
+    };
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    window.addEventListener('orientationchange', updateViewport);
+    window.visualViewport?.addEventListener('resize', updateViewport);
+    return () => {
+      window.removeEventListener('resize', updateViewport);
+      window.removeEventListener('orientationchange', updateViewport);
+      window.visualViewport?.removeEventListener('resize', updateViewport);
+    };
+  }, []);
+
+  useEffect(() => {
     const onFsChange = () => {
       const doc = document as Document & { webkitFullscreenElement?: Element | null };
       setIsFullscreen(Boolean(doc.fullscreenElement || doc.webkitFullscreenElement));
@@ -1932,13 +1959,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           await el.webkitRequestFullscreen();
           setIsFullscreen(true);
         } else {
-          // iOS Safari fallback: minimize address bar and toggle immersive state
-          window.scrollTo(0, 1);
           setIsFullscreen((prev) => !prev);
         }
       }
     } catch {
-      window.scrollTo(0, 1);
       setIsFullscreen((prev) => !prev);
     }
   }, []);
@@ -1969,13 +1993,17 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     setPhase('celebration');
   };
 
+  const boxW = Math.max(240, Math.floor(Math.min(viewportSize.w, (viewportSize.h * 16) / 9)));
+  const boxH = Math.max(135, Math.floor(Math.min(viewportSize.h, (viewportSize.w * 9) / 16)));
+
   return (
     <div
       ref={rootContainerRef}
       style={{
-        position: 'relative',
-        width: '100vw',
-        height: '100dvh',
+        position: 'fixed',
+        inset: 0,
+        width: '100%',
+        height: '100%',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -1985,14 +2013,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       }}
     >
       <div
-        style={{
-          position: 'relative',
-          width: 'min(100vw, calc(100dvh * 16 / 9))',
-          height: 'min(100dvh, calc(100vw * 9 / 16))',
-          containerType: 'inline-size',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.65)',
-          overflow: 'hidden',
-        }}
+        style={
+          {
+            position: 'relative',
+            width: `${boxW}px`,
+            height: `${boxH}px`,
+            '--u': `${boxW / 100}px`,
+            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.65)',
+            overflow: 'hidden',
+          } as React.CSSProperties
+        }
       >
         <canvas
           ref={canvasRef}
@@ -2080,10 +2110,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             <div
               style={{
                 backgroundColor: '#fff5dc',
-                border: 'clamp(2px, 0.35cqw, 4px) solid #523846',
+                border: 'clamp(2px, calc(0.35 * var(--u)), 4px) solid #523846',
                 borderRadius: '14px',
                 boxShadow: '6px 6px 0px rgba(24, 12, 24, 0.7)',
-                padding: 'clamp(14px, 2.8cqw, 32px) clamp(18px, 4.2cqw, 48px)',
+                padding: 'clamp(14px, calc(2.8 * var(--u)), 32px) clamp(18px, calc(4.2 * var(--u)), 48px)',
                 textAlign: 'center',
                 maxWidth: '88%',
               }}
@@ -2091,10 +2121,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               <div
                 className="font-cartoon"
                 style={{
-                  fontSize: 'clamp(16px, 2.68cqw, 30px)',
+                  fontSize: 'clamp(16px, calc(2.68 * var(--u)), 30px)',
                   fontWeight: 700,
                   color: '#c94c76',
-                  marginBottom: 'clamp(4px, 0.7cqw, 8px)',
+                  marginBottom: 'clamp(4px, calc(0.7 * var(--u)), 8px)',
                 }}
               >
                 Oh no! {playerName.trim() || 'You'} fainted...
@@ -2102,14 +2132,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               <p
                 className="font-cartoon"
                 style={{
-                  fontSize: 'clamp(11px, 1.6cqw, 18px)',
+                  fontSize: 'clamp(11px, calc(1.6 * var(--u)), 18px)',
                   color: '#5a3d4e',
-                  margin: '0 0 clamp(10px, 1.95cqw, 22px)',
+                  margin: '0 0 clamp(10px, calc(1.95 * var(--u)), 22px)',
                 }}
               >
                 Nickkyy is still waiting for you!
               </p>
-              <div style={{ display: 'flex', gap: 'clamp(8px, 1.25cqw, 14px)', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: 'clamp(8px, calc(1.25 * var(--u)), 14px)', justifyContent: 'center', flexWrap: 'wrap' }}>
                 {checkpointScene && (
                   <button
                     onClick={handleLoadCheckpoint}
@@ -2117,11 +2147,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                     style={{
                       backgroundColor: '#ff5c8a',
                       color: '#ffffff',
-                      border: 'clamp(2px, 0.27cqw, 3px) solid #523846',
+                      border: 'clamp(2px, calc(0.27 * var(--u)), 3px) solid #523846',
                       borderRadius: '10px',
                       boxShadow: '4px 4px 0px #523846',
-                      padding: 'clamp(7px, 1.07cqw, 12px) clamp(14px, 2.3cqw, 26px)',
-                      fontSize: 'clamp(12px, 1.7cqw, 19px)',
+                      padding: 'clamp(7px, calc(1.07 * var(--u)), 12px) clamp(14px, calc(2.3 * var(--u)), 26px)',
+                      fontSize: 'clamp(12px, calc(1.7 * var(--u)), 19px)',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
@@ -2135,11 +2165,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   style={{
                     backgroundColor: checkpointScene ? '#fff5dc' : '#ff5c8a',
                     color: checkpointScene ? '#523846' : '#ffffff',
-                    border: 'clamp(2px, 0.27cqw, 3px) solid #523846',
+                    border: 'clamp(2px, calc(0.27 * var(--u)), 3px) solid #523846',
                     borderRadius: '10px',
                     boxShadow: '4px 4px 0px #523846',
-                    padding: 'clamp(7px, 1.07cqw, 12px) clamp(14px, 2.3cqw, 26px)',
-                    fontSize: 'clamp(12px, 1.7cqw, 19px)',
+                    padding: 'clamp(7px, calc(1.07 * var(--u)), 12px) clamp(14px, calc(2.3 * var(--u)), 26px)',
+                    fontSize: 'clamp(12px, calc(1.7 * var(--u)), 19px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
@@ -2191,9 +2221,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               className="animate-float-slow"
               style={{
                 backgroundColor: '#fff5dc',
-                border: 'clamp(2px, 0.35cqw, 4px) solid #523846',
+                border: 'clamp(2px, calc(0.35 * var(--u)), 4px) solid #523846',
                 boxShadow: '6px 6px 0px rgba(42, 24, 40, 0.6)',
-                padding: 'clamp(12px, 2.8cqw, 32px) clamp(16px, 3.9cqw, 44px)',
+                padding: 'clamp(12px, calc(2.8 * var(--u)), 32px) clamp(16px, calc(3.9 * var(--u)), 44px)',
                 textAlign: 'center',
                 width: 'min(580px, 88%)',
               }}
@@ -2201,9 +2231,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               <div
                 className="font-pixel"
                 style={{
-                  fontSize: 'clamp(7px, 0.98cqw, 11px)',
+                  fontSize: 'clamp(7px, calc(0.98 * var(--u)), 11px)',
                   color: '#c95477',
-                  marginBottom: 'clamp(5px, 1.07cqw, 12px)',
+                  marginBottom: 'clamp(5px, calc(1.07 * var(--u)), 12px)',
                 }}
               >
                 🍓 A COZY PIXEL ADVENTURE 🍓
@@ -2211,9 +2241,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               <h1
                 className="font-pixel"
                 style={{
-                  fontSize: 'clamp(14px, 2.5cqw, 28px)',
+                  fontSize: 'clamp(14px, calc(2.5 * var(--u)), 28px)',
                   color: '#3c2a36',
-                  margin: '0 0 clamp(6px, 1.25cqw, 14px)',
+                  margin: '0 0 clamp(6px, calc(1.25 * var(--u)), 14px)',
                   lineHeight: 1.3,
                 }}
               >
@@ -2222,14 +2252,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               <p
                 className="font-retro"
                 style={{
-                  fontSize: 'clamp(13px, 2.14cqw, 24px)',
+                  fontSize: 'clamp(13px, calc(2.14 * var(--u)), 24px)',
                   color: '#6b4c5e',
-                  margin: '0 0 clamp(8px, 1.6cqw, 18px)',
+                  margin: '0 0 clamp(8px, calc(1.6 * var(--u)), 18px)',
                 }}
               >
                 Under the Blossom Tree • With Nickkyy
               </p>
-              <div style={{ marginBottom: 'clamp(8px, 1.6cqw, 18px)' }}>
+              <div style={{ marginBottom: 'clamp(8px, calc(1.6 * var(--u)), 18px)' }}>
                 <input
                   type="text"
                   maxLength={18}
@@ -2245,9 +2275,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   className="font-cartoon"
                   style={{
                     width: '100%',
-                    maxWidth: 'clamp(180px, 26.8cqw, 300px)',
-                    padding: 'clamp(5px, 0.9cqw, 10px) clamp(8px, 1.25cqw, 14px)',
-                    fontSize: 'clamp(12px, 1.6cqw, 18px)',
+                    maxWidth: 'clamp(180px, calc(26.8 * var(--u)), 300px)',
+                    padding: 'clamp(5px, calc(0.9 * var(--u)), 10px) clamp(8px, calc(1.25 * var(--u)), 14px)',
+                    fontSize: 'clamp(12px, calc(1.6 * var(--u)), 18px)',
                     fontWeight: 600,
                     textAlign: 'center',
                     color: '#3c2a36',
@@ -2261,9 +2291,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   <div
                     className="font-cartoon"
                     style={{
-                      fontSize: 'clamp(9px, 1.16cqw, 13px)',
+                      fontSize: 'clamp(9px, calc(1.16 * var(--u)), 13px)',
                       color: '#e63946',
-                      marginTop: 'clamp(3px, 0.5cqw, 6px)',
+                      marginTop: 'clamp(3px, calc(0.5 * var(--u)), 6px)',
                     }}
                   >
                     Please enter your name to begin!
@@ -2276,10 +2306,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 style={{
                   backgroundColor: '#e86f96',
                   color: '#fff9f2',
-                  border: 'clamp(2px, 0.27cqw, 3px) solid #523846',
+                  border: 'clamp(2px, calc(0.27 * var(--u)), 3px) solid #523846',
                   boxShadow: '4px 4px 0px #523846',
-                  padding: 'clamp(8px, 1.25cqw, 14px) clamp(14px, 2.5cqw, 28px)',
-                  fontSize: 'clamp(8px, 1.16cqw, 13px)',
+                  padding: 'clamp(8px, calc(1.25 * var(--u)), 14px) clamp(14px, calc(2.5 * var(--u)), 28px)',
+                  fontSize: 'clamp(8px, calc(1.16 * var(--u)), 13px)',
                   cursor: 'pointer',
                 }}
               >
@@ -2289,9 +2319,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 <div
                   className="font-retro"
                   style={{
-                    fontSize: 'clamp(11px, 1.6cqw, 18px)',
+                    fontSize: 'clamp(11px, calc(1.6 * var(--u)), 18px)',
                     color: '#8f6b7a',
-                    marginTop: 'clamp(8px, 1.6cqw, 18px)',
+                    marginTop: 'clamp(8px, calc(1.6 * var(--u)), 18px)',
                   }}
                 >
                   Move: A/D • Sprint: Shift • Double Jump: Space (x2) • Interact: E • Sword: Click • Magic: F
@@ -2305,11 +2335,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           <div
             style={{
               position: 'absolute',
-              bottom: 'clamp(16px, 3.75cqw, 42px)',
+              bottom: 'clamp(16px, calc(3.75 * var(--u)), 42px)',
               left: '50%',
               transform: 'translateX(-50%)',
               display: 'flex',
-              gap: 'clamp(10px, 1.8cqw, 20px)',
+              gap: 'clamp(10px, calc(1.8 * var(--u)), 20px)',
               zIndex: 45,
             }}
           >
@@ -2319,10 +2349,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               style={{
                 backgroundColor: '#ff6b9d',
                 color: '#fff',
-                border: 'clamp(2px, 0.27cqw, 3px) solid #523846',
+                border: 'clamp(2px, calc(0.27 * var(--u)), 3px) solid #523846',
                 boxShadow: '4px 4px 0px #523846',
-                padding: 'clamp(8px, 1.25cqw, 14px) clamp(14px, 2.5cqw, 28px)',
-                fontSize: 'clamp(8px, 1.16cqw, 13px)',
+                padding: 'clamp(8px, calc(1.25 * var(--u)), 14px) clamp(14px, calc(2.5 * var(--u)), 28px)',
+                fontSize: 'clamp(8px, calc(1.16 * var(--u)), 13px)',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
               }}
@@ -2335,10 +2365,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               style={{
                 backgroundColor: '#fff5dc',
                 color: '#c94c76',
-                border: 'clamp(2px, 0.27cqw, 3px) solid #523846',
+                border: 'clamp(2px, calc(0.27 * var(--u)), 3px) solid #523846',
                 boxShadow: '4px 4px 0px #523846',
-                padding: 'clamp(8px, 1.25cqw, 14px) clamp(14px, 2.5cqw, 28px)',
-                fontSize: 'clamp(8px, 1.16cqw, 13px)',
+                padding: 'clamp(8px, calc(1.25 * var(--u)), 14px) clamp(14px, calc(2.5 * var(--u)), 28px)',
+                fontSize: 'clamp(8px, calc(1.16 * var(--u)), 13px)',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
               }}
@@ -2352,13 +2382,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           <div
             style={{
               position: 'absolute',
-              top: 'clamp(12px, 2.5cqw, 28px)',
+              top: 'clamp(12px, calc(2.5 * var(--u)), 28px)',
               left: '50%',
               transform: 'translateX(-50%)',
               backgroundColor: 'rgba(255, 245, 220, 0.94)',
-              border: 'clamp(2px, 0.35cqw, 4px) solid #523846',
+              border: 'clamp(2px, calc(0.35 * var(--u)), 4px) solid #523846',
               boxShadow: '5px 5px 0px rgba(42, 24, 40, 0.55)',
-              padding: 'clamp(10px, 1.6cqw, 18px) clamp(14px, 2.5cqw, 28px)',
+              padding: 'clamp(10px, calc(1.6 * var(--u)), 18px) clamp(14px, calc(2.5 * var(--u)), 28px)',
               textAlign: 'center',
               width: 'min(520px, 88%)',
               zIndex: 45,
@@ -2367,9 +2397,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             <div
               className="font-pixel"
               style={{
-                fontSize: 'clamp(9px, 1.34cqw, 15px)',
+                fontSize: 'clamp(9px, calc(1.34 * var(--u)), 15px)',
                 color: '#c94c76',
-                marginBottom: 'clamp(4px, 0.7cqw, 8px)',
+                marginBottom: 'clamp(4px, calc(0.7 * var(--u)), 8px)',
               }}
             >
               ♥ It Was Always You ♥
@@ -2377,14 +2407,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             <div
               className="font-retro"
               style={{
-                fontSize: 'clamp(13px, 1.96cqw, 22px)',
+                fontSize: 'clamp(13px, calc(1.96 * var(--u)), 22px)',
                 color: '#4d3544',
-                marginBottom: 'clamp(8px, 1.25cqw, 14px)',
+                marginBottom: 'clamp(8px, calc(1.25 * var(--u)), 14px)',
               }}
             >
               {playerName.trim() || 'You'} & Nickkyy — Happily Ever After
             </div>
-            <div style={{ display: 'flex', gap: 'clamp(8px, 1.07cqw, 12px)', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 'clamp(8px, calc(1.07 * var(--u)), 12px)', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button
                 onClick={onOpenLetterModal}
                 className="font-pixel"
@@ -2392,8 +2422,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   backgroundColor: '#ffd1e3',
                   color: '#523846',
                   border: '2px solid #523846',
-                  padding: 'clamp(5px, 0.7cqw, 8px) clamp(8px, 1.25cqw, 14px)',
-                  fontSize: 'clamp(7px, 0.9cqw, 10px)',
+                  padding: 'clamp(5px, calc(0.7 * var(--u)), 8px) clamp(8px, calc(1.25 * var(--u)), 14px)',
+                  fontSize: 'clamp(7px, calc(0.9 * var(--u)), 10px)',
                   cursor: 'pointer',
                 }}
               >
@@ -2406,8 +2436,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   backgroundColor: '#fff',
                   color: '#523846',
                   border: '2px solid #523846',
-                  padding: 'clamp(5px, 0.7cqw, 8px) clamp(8px, 1.25cqw, 14px)',
-                  fontSize: 'clamp(7px, 0.9cqw, 10px)',
+                  padding: 'clamp(5px, calc(0.7 * var(--u)), 8px) clamp(8px, calc(1.25 * var(--u)), 14px)',
+                  fontSize: 'clamp(7px, calc(0.9 * var(--u)), 10px)',
                   cursor: 'pointer',
                 }}
               >
